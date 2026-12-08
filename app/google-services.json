@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "26588654201",
+    "project_id": "mapita-fef66",
+    "storage_bucket": "mapita-fef66.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:26588654201:android:63f1d1f3c7539a0ea042a8",
+        "android_client_info": {
+          "package_name": "com.roblex.mapita"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKBrL7fyo0Y54YUsFDGbBot8ujM8QmYZs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
