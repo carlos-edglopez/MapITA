@@ -1,0 +1,6 @@
+<resources>
+    <!-- Bottom navigation -->
+    <string name="nav_map">Mapa</string>
+    <string name="nav_schedule">Horario</string>
+    <string name="nav_profile">Perfil</string>
+</resources>
