@@ -103,5 +103,5 @@ schedules/{uid}/classes/{id}     subject, day, start, end, room, areaId
 ## Git workflow
 - Each member works on their own branch and merges into `main` through a PR or a reviewed merge.
 - **Do not edit Gradle files, `MapItaApp.kt`, `Routes.kt`, or another member's screen folder without telling the team.** These are the usual sources of merge conflicts.
-- Never commit `google-services.json`, keystores, or `local.properties`. They are already in `.gitignore`.
+- `google-services.json` is committed on purpose. Never commit keystores or `local.properties`.
 - Keep commits small, with English messages, e.g. `feat(login): add email sign-in`.
