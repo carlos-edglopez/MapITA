@@ -1,0 +1,2 @@
+aquí van los Views. Cada subcarpeta (excepto components y theme) representa los ViewModels,
+cada uno exponiendo su propio UiState, adicionalmente con un StateFlow (pregúntenle a claude esoxd)
