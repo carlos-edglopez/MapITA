@@ -1,0 +1,116 @@
+# EditorConfig for an Android Studio project written in Kotlin
+# https://editorconfig.org
+# Android Studio reads the standard properties plus the IntelliJ-specific "ij_*" ones.
+# ktlint (directly, or via Spotless / ktlint-gradle) reads the "ktlint_*" ones.
+
+root = true
+
+# ---------------------------------------------------------------------------
+# Defaults for every file
+# ---------------------------------------------------------------------------
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 100
+
+# ---------------------------------------------------------------------------
+# Kotlin sources and Gradle Kotlin DSL scripts
+# ---------------------------------------------------------------------------
+[*.{kt,kts}]
+indent_size = 4
+continuation_indent_size = 4
+max_line_length = 100
+
+# ktlint: follow the Android Kotlin style guide, matching Android Studio's formatter
+ktlint_code_style = android_studio
+
+# Allow backticked test names like `when user logs in then shows home` to exceed line length
+ktlint_ignore_back_ticked_identifier = true
+
+# Jetpack Compose: @Composable functions are PascalCase
+ktlint_function_naming_ignore_when_annotated_with = Composable
+
+# Android Studio (IntelliJ) Kotlin formatter settings
+ij_kotlin_code_style_defaults = KOTLIN_OFFICIAL
+ij_continuation_indent_size = 4
+
+# Imports: never collapse into wildcard (*) imports
+ij_kotlin_name_count_to_use_star_import = 2147483647
+ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
+ij_kotlin_packages_to_use_import_on_demand = unset
+ij_kotlin_imports_layout = *, java.**, javax.**, kotlin.**, ^
+
+# Trailing commas on multi-line declarations and call sites
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+# Misc. formatting
+ij_kotlin_line_break_after_multiline_when_entry = true
+ij_kotlin_keep_blank_lines_in_code = 1
+ij_kotlin_keep_blank_lines_in_declarations = 1
+ij_kotlin_keep_blank_lines_before_right_brace = 0
+
+# Gradle Kotlin DSL: wildcard imports are acceptable in build scripts
+[*.gradle.kts]
+ktlint_standard_no-wildcard-imports = disabled
+
+# Generated code: don't lint it
+[**/build/**]
+ktlint = disabled
+
+# ---------------------------------------------------------------------------
+# Java (if any legacy/interop code exists)
+# ---------------------------------------------------------------------------
+[*.java]
+indent_size = 4
+ij_java_class_count_to_use_import_on_demand = 2147483647
+ij_java_names_count_to_use_import_on_demand = 2147483647
+
+# ---------------------------------------------------------------------------
+# Android XML: layouts, resources, manifest
+# ---------------------------------------------------------------------------
+[*.xml]
+indent_size = 4
+ij_xml_continuation_indent_size = 4
+ij_xml_keep_blank_lines = 1
+ij_xml_space_inside_empty_tag = true
+
+# ---------------------------------------------------------------------------
+# Groovy Gradle scripts (if the project still has any)
+# ---------------------------------------------------------------------------
+[*.gradle]
+indent_size = 4
+
+# ---------------------------------------------------------------------------
+# Version catalogs, config and data files
+# ---------------------------------------------------------------------------
+[*.toml]
+indent_size = 2
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.properties]
+# .properties files are traditionally ISO-8859-1; keep UTF-8 only if your team agrees
+charset = utf-8
+
+# ---------------------------------------------------------------------------
+# Docs and scripts
+# ---------------------------------------------------------------------------
+[*.md]
+# Trailing double spaces are meaningful line breaks in Markdown
+trim_trailing_whitespace = false
+max_line_length = off
+
+[*.{sh,bash}]
+indent_size = 2
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[gradlew]
+end_of_line = lf
