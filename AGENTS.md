@@ -26,7 +26,7 @@ The role is derived from the sign-in method: email/password = MEMBER, anonymous 
 - MVVM with no DI framework (no Hilt/Koin). Use plain repositories and `viewModel()`, with a factory only when needed.
 - Firebase Auth (email/password, plus anonymous sign-in for QR visitors) and Cloud Firestore.
 - Firebase libraries come from the BoM and use the **main modules, not the `-ktx` modules**.
-- Navigation: `navigation-compose` with string routes defined in `util/Routes.kt`.
+- Navigation: `navigation-compose` with string routes defined in `util/Routes.kt` (see **Navigation** below).
 - All dependency versions live in `gradle/libs.versions.toml`.
 
 ## Folder structure
@@ -44,8 +44,21 @@ app/src/main/java/com/roblex/mapita/
 │   └── <screen>/            # one folder per screen: <Screen>Screen.kt + <Screen>ViewModel.kt
 └── util/                    # constants, routes, helpers
 ```
-Screen folders: `splash`, `onboarding`, `login`, `register`, `resetpassword`, `map`, `area`, `route`, `schedule`, `profile`, `settings`, `contact`, `help`, `legal`.
+Screen folders: `splash`, `onboarding`, `login`, `register`, `verifyemail`, `resetpassword`, `map`, `area`, `route`, `schedule`, `profile`, `settings`, `contact`, `help`, `legal`.
+Extra screens inside a folder: `schedule/ClassDetailScreen.kt`, `schedule/ClassEditScreen.kt`, `profile/ChangePasswordScreen.kt`.
+Every screen already exists in `main` as a placeholder (`ui/components/PlaceholderScreen.kt`). Replace its content in your branch; do not create a second file for the same screen.
 `DELETE_ME` files are only notes. Never depend on them.
+
+## Navigation
+- All routes live in `util/Routes.kt` and are already defined for every phase:
+    - Constants are route **patterns** for `composable(...)` (e.g. `Routes.AREA = "area/{areaId}"`).
+    - Functions build the **concrete** route for `navigate(...)` (e.g. `Routes.area(areaId)`, `Routes.route(areaId)`, `Routes.classEdit()`). Never build route strings by hand.
+    - Argument keys live in `Routes.Args`. Legal document types live in `Routes.LegalType` (`terms`, `privacy`, `license`).
+- Every destination is already registered in `ui/MapItaApp.kt`. The start destination is `Routes.SPLASH`.
+- **Screen signatures are the contract between phases.** Screens receive their arguments and navigation callbacks (`onBack`, `onAreaClick`, `onGoToRoom`, ...) as parameters. Never pass the `NavController` to a screen.
+- Keep the existing parameters of your screens. Adding a callback means editing `MapItaApp.kt`, so tell the team first.
+- `clearAndNavigate(route)` (private in `MapItaApp.kt`) navigates and clears the back stack. Use it after Splash, sign-in, email verification, and sign-out.
+- The bottom bar pops up to `Routes.MAP`, because Splash and Login are removed from the back stack after signing in.
 
 ## Code conventions
 - **Everything in English:** classes, functions, variables, packages, comments, resource names, Firestore collections and fields.
