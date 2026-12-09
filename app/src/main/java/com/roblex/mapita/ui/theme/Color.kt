@@ -2,10 +2,11 @@ package com.roblex.mapita.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Colores de MapITA: guinda y dorado del ícono con superficies neutras.
+val MapitaBurgundy = Color(0xFF7A2036)
+val MapitaBurgundyDark = Color(0xFF4F1024)
+val MapitaBurgundyLight = Color(0xFFFFB1C3)
+val MapitaGoldDark = Color(0xFF745300)
+val MapitaGoldLight = Color(0xFFF8D788)
+val MapitaCream = Color(0xFFFFFBF7)
+val MapitaDarkSurface = Color(0xFF1B1719)
