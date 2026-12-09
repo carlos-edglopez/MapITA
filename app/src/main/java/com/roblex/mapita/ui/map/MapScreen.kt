@@ -9,9 +9,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.roblex.mapita.R
 
-// Placeholder: replace with the real screen and its ViewModel in your branch.
+// Placeholder (phase C): replace with the real screen and its ViewModel in your branch.
 @Composable
-fun MapScreen(modifier: Modifier = Modifier) {
+fun MapScreen(
+    onAreaClick: (areaId: String) -> Unit,
+    onOpenRoute: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(text = stringResource(R.string.nav_map))
     }
