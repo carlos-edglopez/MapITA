@@ -1,22 +1,32 @@
 package com.roblex.mapita.ui.map
 
-import androidx.compose.foundation.layout.Box
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.roblex.mapita.R
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.roblex.mapita.ui.components.CampusMap
 
-// Placeholder (phase C): replace with the real screen and its ViewModel in your branch.
+// onAreaClick and onOpenRoute are used in the next commits (area panel and route).
 @Composable
 fun MapScreen(
     onAreaClick: (areaId: String) -> Unit,
     onOpenRoute: () -> Unit,
     modifier: Modifier = Modifier,
+    mapViewModel: MapViewModel = viewModel(),
 ) {
-    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text = stringResource(R.string.nav_map))
-    }
+    val uiState by mapViewModel.uiState.collectAsStateWithLifecycle()
+
+    // Back first clears the selected marker, then leaves the screen.
+    BackHandler(enabled = uiState.selectedAreaId != null) { mapViewModel.clearSelection() }
+
+    CampusMap(
+        areas = uiState.areas,
+        selectedAreaId = uiState.selectedAreaId,
+        onMarkerClick = { area -> mapViewModel.selectArea(area.id) },
+        focusAreaId = uiState.selectedAreaId,
+        modifier = modifier.fillMaxSize(),
+    )
 }
