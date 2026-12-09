@@ -15,7 +15,7 @@ import com.roblex.mapita.util.PasswordRules
 @Composable
 fun AuthMessage.text(): String = when (this) {
     AuthMessage.EMPTY_FIELDS -> "TR_Completa todos los campos."
-    AuthMessage.NOT_INSTITUTIONAL_EMAIL -> "TR_Usa tu correo institucional (@aguascalientes.tecnm.mx)."
+    AuthMessage.NOT_INSTITUTIONAL_EMAIL -> "TR_Usa tu correo institucional (@aguascalientes.tecnm.mx) o una cuenta de Gmail."
     AuthMessage.WEAK_PASSWORD -> "TR_La contraseña debe tener al menos ${PasswordRules.MIN_LENGTH} caracteres."
     AuthMessage.PASSWORDS_DO_NOT_MATCH -> "TR_Las contraseñas no coinciden."
 
@@ -35,7 +35,7 @@ fun AuthMessage.text(): String = when (this) {
     AuthMessage.VERIFICATION_EMAIL_SENT -> "TR_Te enviamos un correo de verificación. Revisa también la carpeta de spam."
     AuthMessage.EMAIL_NOT_VERIFIED_YET -> "TR_Tu correo aún no está verificado. Abre el enlace que te enviamos."
     AuthMessage.RESET_EMAIL_SENT -> "TR_Si existe una cuenta con ese correo, te enviamos un enlace para restablecer tu contraseña."
-    AuthMessage.NOT_INSTITUTIONAL_EMAIL -> "TR_Usa tu correo institucional (@aguascalientes.tecnm.mx) o una cuenta de Gmail."
+
 }
 
 /** Shows [message] in the error color, or in the primary color for confirmations. Shows nothing if null. */
