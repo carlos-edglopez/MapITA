@@ -1,6 +1,8 @@
 package com.roblex.mapita.ui.schedule
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import java.time.DayOfWeek
 import java.util.Locale
 
@@ -28,29 +30,29 @@ fun formatTimeRange(startMinutes: Int, endMinutes: Int): String =
 
 /**
  * Short day name for the weekly grid header and the day selector.
- * @Composable on purpose: when the TR_ texts move to strings.xml they become stringResource(...).
+ * @Composable on purpose: because the translations live in strings.xml they become stringResource(...).
  */
 @Composable
 fun dayShortLabel(day: DayOfWeek): String = when (day) {
-    DayOfWeek.SUNDAY -> "TR_Dom"
-    DayOfWeek.MONDAY -> "TR_Lun"
-    DayOfWeek.TUESDAY -> "TR_Mar"
-    DayOfWeek.WEDNESDAY -> "TR_Mié"
-    DayOfWeek.THURSDAY -> "TR_Jue"
-    DayOfWeek.FRIDAY -> "TR_Vie"
-    DayOfWeek.SATURDAY -> "TR_Sáb"
+    DayOfWeek.SUNDAY -> stringResource(R.string.mapita_text_138)
+    DayOfWeek.MONDAY -> stringResource(R.string.mapita_text_139)
+    DayOfWeek.TUESDAY -> stringResource(R.string.mapita_text_140)
+    DayOfWeek.WEDNESDAY -> stringResource(R.string.mapita_text_141)
+    DayOfWeek.THURSDAY -> stringResource(R.string.mapita_text_142)
+    DayOfWeek.FRIDAY -> stringResource(R.string.mapita_text_143)
+    DayOfWeek.SATURDAY -> stringResource(R.string.mapita_text_144)
 }
 
 /** Full day name (class detail and accessibility). */
 @Composable
 fun dayLongLabel(day: DayOfWeek): String = when (day) {
-    DayOfWeek.SUNDAY -> "TR_Domingo"
-    DayOfWeek.MONDAY -> "TR_Lunes"
-    DayOfWeek.TUESDAY -> "TR_Martes"
-    DayOfWeek.WEDNESDAY -> "TR_Miércoles"
-    DayOfWeek.THURSDAY -> "TR_Jueves"
-    DayOfWeek.FRIDAY -> "TR_Viernes"
-    DayOfWeek.SATURDAY -> "TR_Sábado"
+    DayOfWeek.SUNDAY -> stringResource(R.string.mapita_text_145)
+    DayOfWeek.MONDAY -> stringResource(R.string.mapita_text_146)
+    DayOfWeek.TUESDAY -> stringResource(R.string.mapita_text_147)
+    DayOfWeek.WEDNESDAY -> stringResource(R.string.mapita_text_148)
+    DayOfWeek.THURSDAY -> stringResource(R.string.mapita_text_149)
+    DayOfWeek.FRIDAY -> stringResource(R.string.mapita_text_150)
+    DayOfWeek.SATURDAY -> stringResource(R.string.mapita_text_151)
 }
 
 /** Selected days in week order, e.g. "Lunes, Miércoles, Viernes". */

@@ -7,6 +7,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -48,8 +50,8 @@ fun RegisterScreen(
     }
 
     AuthLayout(
-        title = "TR_Crear cuenta",
-        subtitle = "TR_Usa tu correo institucional (@aguascalientes.tecnm.mx) o una cuenta de Gmail.",
+        title = stringResource(R.string.create_account),
+        subtitle = stringResource(R.string.institutional_email_help),
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -58,7 +60,7 @@ fun RegisterScreen(
             onValueChange = viewModel::onNameChange,
             modifier = Modifier.fillMaxWidth(),
             enabled = !uiState.isLoading,
-            label = { Text("TR_Nombre completo") },
+            label = { Text(stringResource(R.string.full_name)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Words,
@@ -81,13 +83,13 @@ fun RegisterScreen(
         PasswordField(
             value = uiState.confirmPassword,
             onValueChange = viewModel::onConfirmPasswordChange,
-            label = "TR_Confirmar contraseña",
+            label = stringResource(R.string.confirm_password),
             isError = uiState.confirmPasswordError,
             enabled = !uiState.isLoading,
             onDone = submit,
         )
         Text(
-            text = "TR_La contraseña debe tener al menos ${PasswordRules.MIN_LENGTH} caracteres.",
+            text = stringResource(R.string.password_min_length, PasswordRules.MIN_LENGTH),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -95,7 +97,7 @@ fun RegisterScreen(
         AuthMessageText(message = uiState.message, modifier = Modifier.fillMaxWidth())
 
         LoadingButton(
-            text = "TR_Crear cuenta",
+            text = stringResource(R.string.create_account),
             onClick = submit,
             loading = uiState.isLoading,
             modifier = Modifier.fillMaxWidth(),
@@ -105,7 +107,7 @@ fun RegisterScreen(
             enabled = !uiState.isLoading,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("TR_¿Ya tienes cuenta? Inicia sesión")
+            Text(stringResource(R.string.existing_account))
         }
     }
 }

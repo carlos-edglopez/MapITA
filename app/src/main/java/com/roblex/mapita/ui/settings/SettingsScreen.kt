@@ -15,6 +15,8 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -42,7 +44,7 @@ fun SettingsScreen(
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopBar(title = "TR_Configuración", onBack = onBack) },
+        topBar = { TopBar(title = stringResource(R.string.mapita_text_075), onBack = onBack) },
         // MapItaApp already applies the system bar insets.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->
@@ -70,7 +72,7 @@ private fun SettingsContent(
             .verticalScroll(rememberScrollState()),
     ) {
         RadioSection(
-            title = "TR_Tema",
+            title = stringResource(R.string.mapita_text_076),
             options = ThemeMode.entries,
             selected = uiState.themeMode,
             label = { it.label() },
@@ -78,7 +80,7 @@ private fun SettingsContent(
         )
         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
         RadioSection(
-            title = "TR_Idioma",
+            title = stringResource(R.string.mapita_text_077),
             options = AppLanguage.entries,
             selected = uiState.language,
             label = { it.label() },
@@ -124,9 +126,9 @@ private fun <T> RadioSection(
 
 @Composable
 private fun ThemeMode.label(): String = when (this) {
-    ThemeMode.SYSTEM -> "TR_Predeterminado del sistema"
-    ThemeMode.LIGHT -> "TR_Claro"
-    ThemeMode.DARK -> "TR_Oscuro"
+    ThemeMode.SYSTEM -> stringResource(R.string.mapita_text_078)
+    ThemeMode.LIGHT -> stringResource(R.string.mapita_text_079)
+    ThemeMode.DARK -> stringResource(R.string.mapita_text_080)
 }
 
 /**
@@ -135,7 +137,7 @@ private fun ThemeMode.label(): String = when (this) {
  */
 @Composable
 private fun AppLanguage.label(): String = when (this) {
-    AppLanguage.SYSTEM -> "TR_Predeterminado del sistema"
+    AppLanguage.SYSTEM -> stringResource(R.string.mapita_text_078)
     AppLanguage.SPANISH -> "Español"
     AppLanguage.ENGLISH -> "English"
     AppLanguage.PORTUGUESE -> "Português"

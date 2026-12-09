@@ -2,15 +2,15 @@ package com.roblex.mapita.data.model
 
 /**
  * Kind of campus area. It decides the marker color on the map.
- * [label] is temporary visible text (TR_ prefix) until it moves to strings.xml in phase F.
+ * [label] is the Spanish search label. UI display uses localizedLabel().
  */
 enum class AreaType(val label: String) {
-    CLASSROOM("TR_Módulo de aulas"),
-    LAB("TR_Laboratorio"),
-    OFFICE("TR_Oficinas y servicios"),
-    SPORTS("TR_Instalación deportiva"),
-    ACCESS("TR_Acceso"),
-    PARKING("TR_Estacionamiento"),
+    CLASSROOM("Módulo de aulas"),
+    LAB("Laboratorio"),
+    OFFICE("Oficinas y servicios"),
+    SPORTS("Instalación deportiva"),
+    ACCESS("Acceso"),
+    PARKING("Estacionamiento"),
 }
 
 /**

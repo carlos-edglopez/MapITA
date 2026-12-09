@@ -3,8 +3,10 @@ package com.roblex.mapita.ui.components
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import com.roblex.mapita.R
 import com.roblex.mapita.util.AuthMessage
 import com.roblex.mapita.util.PasswordRules
 
@@ -14,27 +16,27 @@ import com.roblex.mapita.util.PasswordRules
  */
 @Composable
 fun AuthMessage.text(): String = when (this) {
-    AuthMessage.EMPTY_FIELDS -> "TR_Completa todos los campos."
-    AuthMessage.NOT_INSTITUTIONAL_EMAIL -> "TR_Usa tu correo institucional (@aguascalientes.tecnm.mx) o una cuenta de Gmail."
-    AuthMessage.WEAK_PASSWORD -> "TR_La contraseña debe tener al menos ${PasswordRules.MIN_LENGTH} caracteres."
-    AuthMessage.PASSWORDS_DO_NOT_MATCH -> "TR_Las contraseñas no coinciden."
+    AuthMessage.EMPTY_FIELDS -> stringResource(R.string.complete_fields)
+    AuthMessage.NOT_INSTITUTIONAL_EMAIL -> stringResource(R.string.institutional_email_help)
+    AuthMessage.WEAK_PASSWORD -> stringResource(R.string.password_min_length, PasswordRules.MIN_LENGTH)
+    AuthMessage.PASSWORDS_DO_NOT_MATCH -> stringResource(R.string.passwords_mismatch)
 
-    AuthMessage.WRONG_CREDENTIALS -> "TR_Correo o contraseña incorrectos."
-    AuthMessage.USER_DISABLED -> "TR_Esta cuenta está deshabilitada."
-    AuthMessage.EMAIL_IN_USE -> "TR_Ya existe una cuenta con este correo."
-    AuthMessage.RECENT_LOGIN_REQUIRED -> "TR_Por seguridad, cierra sesión y vuelve a entrar antes de hacer este cambio."
-    AuthMessage.TOO_MANY_REQUESTS -> "TR_Demasiados intentos. Espera unos minutos e intenta de nuevo."
-    AuthMessage.NETWORK -> "TR_Sin conexión. Revisa tu internet e intenta de nuevo."
-    AuthMessage.PERMISSION_DENIED -> "TR_No tienes permiso para realizar esta acción."
-    AuthMessage.UNKNOWN -> "TR_Ocurrió un error. Intenta de nuevo."
+    AuthMessage.WRONG_CREDENTIALS -> stringResource(R.string.wrong_credentials)
+    AuthMessage.USER_DISABLED -> stringResource(R.string.user_disabled)
+    AuthMessage.EMAIL_IN_USE -> stringResource(R.string.email_in_use)
+    AuthMessage.RECENT_LOGIN_REQUIRED -> stringResource(R.string.recent_login_required)
+    AuthMessage.TOO_MANY_REQUESTS -> stringResource(R.string.too_many_requests)
+    AuthMessage.NETWORK -> stringResource(R.string.network_error)
+    AuthMessage.PERMISSION_DENIED -> stringResource(R.string.permission_denied)
+    AuthMessage.UNKNOWN -> stringResource(R.string.unknown_error)
 
-    AuthMessage.INVALID_QR -> "TR_Este código QR no es un pase de MapITA."
-    AuthMessage.PASS_NOT_VALID -> "TR_El pase no existe, ya venció o fue desactivado."
-    AuthMessage.SCANNER_UNAVAILABLE -> "TR_No se pudo abrir el escáner. Verifica que Google Play Services esté actualizado."
+    AuthMessage.INVALID_QR -> stringResource(R.string.invalid_qr)
+    AuthMessage.PASS_NOT_VALID -> stringResource(R.string.invalid_pass)
+    AuthMessage.SCANNER_UNAVAILABLE -> stringResource(R.string.scanner_unavailable)
 
-    AuthMessage.VERIFICATION_EMAIL_SENT -> "TR_Te enviamos un correo de verificación. Revisa también la carpeta de spam."
-    AuthMessage.EMAIL_NOT_VERIFIED_YET -> "TR_Tu correo aún no está verificado. Abre el enlace que te enviamos."
-    AuthMessage.RESET_EMAIL_SENT -> "TR_Si existe una cuenta con ese correo, te enviamos un enlace para restablecer tu contraseña."
+    AuthMessage.VERIFICATION_EMAIL_SENT -> stringResource(R.string.verification_sent)
+    AuthMessage.EMAIL_NOT_VERIFIED_YET -> stringResource(R.string.email_not_verified)
+    AuthMessage.RESET_EMAIL_SENT -> stringResource(R.string.reset_email_sent)
 
 }
 

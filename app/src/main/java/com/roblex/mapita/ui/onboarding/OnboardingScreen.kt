@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,7 +73,7 @@ fun OnboardingScreen(
             contentAlignment = Alignment.CenterEnd,
         ) {
             if (!isLastPage) {
-                TextButton(onClick = finish) { Text("TR_Omitir") }
+                TextButton(onClick = finish) { Text(stringResource(R.string.mapita_text_221)) }
             }
         }
 
@@ -107,7 +108,7 @@ fun OnboardingScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 16.dp),
         ) {
-            Text(if (isLastPage) "TR_Comenzar" else "TR_Siguiente")
+            Text(if (isLastPage) stringResource(R.string.mapita_text_222) else stringResource(R.string.mapita_text_223))
         }
     }
 }
@@ -117,23 +118,23 @@ fun OnboardingScreen(
 private fun onboardingPages(): List<OnboardingPage> = listOf(
     OnboardingPage(
         iconRes = R.drawable.ic_map,
-        title = "TR_Encuentra cualquier lugar del campus",
-        description = "TR_Explora el mapa del ITA, busca edificios, salones y servicios, y consulta su información.",
+        title = stringResource(R.string.mapita_text_224),
+        description = stringResource(R.string.mapita_text_225),
     ),
     OnboardingPage(
         iconRes = R.drawable.ic_place,
-        title = "TR_Llega sin perderte",
-        description = "TR_Elige tu punto de partida y MapITA te muestra la ruta a pie hasta tu destino.",
+        title = stringResource(R.string.mapita_text_226),
+        description = stringResource(R.string.mapita_text_227),
     ),
     OnboardingPage(
         iconRes = R.drawable.ic_schedule,
-        title = "TR_Tu horario, siempre contigo",
-        description = "TR_Registra tus clases y abre la ruta a tu salón con un toque.",
+        title = stringResource(R.string.mapita_text_228),
+        description = stringResource(R.string.mapita_text_229),
     ),
     OnboardingPage(
         iconRes = R.drawable.ic_person,
-        title = "TR_¿Vienes de visita?",
-        description = "TR_Escanea el código QR de tu pase para entrar como visitante, sin crear una cuenta.",
+        title = stringResource(R.string.mapita_text_230),
+        description = stringResource(R.string.mapita_text_231),
     ),
 )
 
@@ -188,7 +189,7 @@ private fun PageIndicator(
     currentPage: Int,
     modifier: Modifier = Modifier,
 ) {
-    val description = "TR_Página ${currentPage + 1} de $pageCount"
+    val description = stringResource(R.string.mapita_text_232, currentPage + 1, pageCount)
     Row(
         modifier = modifier.semantics(mergeDescendants = true) { contentDescription = description },
         horizontalArrangement = Arrangement.spacedBy(8.dp),

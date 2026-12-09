@@ -12,6 +12,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -70,8 +72,8 @@ fun LoginScreen(
     }
 
     AuthLayout(
-        title = "TR_Iniciar sesión",
-        subtitle = "TR_Entra con tu correo institucional o de Gmail.",
+        title = stringResource(R.string.sign_in),
+        subtitle = stringResource(R.string.sign_in_subtitle),
         modifier = modifier,
     ) {
         EmailField(
@@ -91,13 +93,13 @@ fun LoginScreen(
             enabled = !uiState.isBusy,
             modifier = Modifier.align(Alignment.End),
         ) {
-            Text("TR_¿Olvidaste tu contraseña?")
+            Text(stringResource(R.string.forgot_password))
         }
 
         AuthMessageText(message = uiState.message, modifier = Modifier.fillMaxWidth())
 
         LoadingButton(
-            text = "TR_Iniciar sesión",
+            text = stringResource(R.string.sign_in),
             onClick = submit,
             loading = uiState.isSigningIn,
             enabled = !uiState.isJoiningPass,
@@ -108,7 +110,7 @@ fun LoginScreen(
             enabled = !uiState.isBusy,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("TR_¿No tienes cuenta? Regístrate")
+            Text(stringResource(R.string.register_prompt))
         }
 
         OrDivider()
@@ -124,11 +126,11 @@ fun LoginScreen(
             if (uiState.isJoiningPass) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
-                Text("TR_Entrar como visitante con código QR")
+                Text(stringResource(R.string.visitor_qr))
             }
         }
         Text(
-            text = "TR_Si vienes de visita, escanea el código QR de tu pase. No necesitas crear una cuenta.",
+            text = stringResource(R.string.visitor_help),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -146,7 +148,7 @@ private fun OrDivider() {
     ) {
         HorizontalDivider(modifier = Modifier.weight(1f))
         Text(
-            text = "TR_o",
+            text = stringResource(R.string.or),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 12.dp),

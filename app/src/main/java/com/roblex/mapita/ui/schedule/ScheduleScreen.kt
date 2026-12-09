@@ -21,6 +21,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -29,7 +30,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -80,9 +80,9 @@ fun ScheduleScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_add),
                         contentDescription = if (selectedTab == TAB_WEEK) {
-                            "TR_Agregar clase"
+                            stringResource(R.string.mapita_text_120)
                         } else {
-                            "TR_Agregar materia"
+                            stringResource(R.string.mapita_text_121)
                         },
                     )
                 }
@@ -100,12 +100,12 @@ fun ScheduleScreen(
                 Tab(
                     selected = selectedTab == TAB_WEEK,
                     onClick = { selectedTab = TAB_WEEK },
-                    text = { Text("TR_Semana") },
+                    text = { Text(stringResource(R.string.mapita_text_122)) },
                 )
                 Tab(
                     selected = selectedTab == TAB_SUBJECTS,
                     onClick = { selectedTab = TAB_SUBJECTS },
-                    text = { Text("TR_Materias") },
+                    text = { Text(stringResource(R.string.mapita_text_123)) },
                 )
             }
 
@@ -113,16 +113,16 @@ fun ScheduleScreen(
                 uiState.isLoading -> LoadingView()
 
                 uiState.loadError -> MessageView(
-                    title = "TR_No se pudo cargar tu horario",
-                    body = "TR_Revisa tu conexión a internet e inténtalo de nuevo.",
-                    actionLabel = "TR_Reintentar",
+                    title = stringResource(R.string.mapita_text_124),
+                    body = stringResource(R.string.mapita_text_125),
+                    actionLabel = stringResource(R.string.mapita_text_126),
                     onAction = viewModel::observeSchedule,
                 )
 
                 selectedTab == TAB_WEEK -> if (uiState.items.isEmpty()) {
                     MessageView(
-                        title = "TR_Aún no tienes clases",
-                        body = "TR_Toca el botón + para agregar tu primera clase.",
+                        title = stringResource(R.string.mapita_text_127),
+                        body = stringResource(R.string.mapita_text_128),
                     )
                 } else {
                     WeekScheduleGrid(
@@ -133,8 +133,8 @@ fun ScheduleScreen(
 
                 else -> if (uiState.subjects.isEmpty()) {
                     MessageView(
-                        title = "TR_Aún no tienes materias",
-                        body = "TR_Toca el botón + para agregar una materia. También puedes crearla al agregar una clase.",
+                        title = stringResource(R.string.mapita_text_129),
+                        body = stringResource(R.string.mapita_text_130),
                     )
                 } else {
                     SubjectList(
@@ -175,7 +175,7 @@ private fun DeleteSubjectDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("TR_¿Eliminar materia?") },
+        title = { Text(stringResource(R.string.mapita_text_131)) },
         text = {
             Column {
                 Text(
@@ -183,7 +183,7 @@ private fun DeleteSubjectDialog(
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Spacer(Modifier.height(8.dp))
-                Text("TR_También se eliminarán todas sus clases del horario. Esta acción no se puede deshacer.")
+                Text(stringResource(R.string.mapita_text_132))
             }
         },
         confirmButton = {
@@ -191,13 +191,13 @@ private fun DeleteSubjectDialog(
                 if (isDeleting) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("TR_Eliminar")
+                    Text(stringResource(R.string.mapita_text_133))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !isDeleting) {
-                Text("TR_Cancelar")
+                Text(stringResource(R.string.mapita_text_119))
             }
         },
     )
@@ -206,8 +206,8 @@ private fun DeleteSubjectDialog(
 /** @Composable on purpose: these texts become stringResource(...) when they move to strings.xml. */
 @Composable
 private fun scheduleMessageText(message: ScheduleMessage): String = when (message) {
-    ScheduleMessage.SUBJECT_SAVED -> "TR_Materia guardada"
-    ScheduleMessage.SUBJECT_DELETED -> "TR_Materia eliminada"
-    ScheduleMessage.SAVE_FAILED -> "TR_No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
-    ScheduleMessage.DELETE_FAILED -> "TR_No se pudo eliminar. Revisa tu conexión e inténtalo de nuevo."
+    ScheduleMessage.SUBJECT_SAVED -> stringResource(R.string.mapita_text_134)
+    ScheduleMessage.SUBJECT_DELETED -> stringResource(R.string.mapita_text_135)
+    ScheduleMessage.SAVE_FAILED -> stringResource(R.string.mapita_text_136)
+    ScheduleMessage.DELETE_FAILED -> stringResource(R.string.mapita_text_137)
 }

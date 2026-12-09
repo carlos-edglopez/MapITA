@@ -29,6 +29,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import com.roblex.mapita.ui.components.localizedName
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -79,20 +81,20 @@ fun ClassDetailScreen(
         modifier = modifier,
         topBar = {
             TopBar(
-                title = "TR_Detalle de la clase",
+                title = stringResource(R.string.mapita_text_179),
                 onBack = onBack,
                 actions = {
                     if (item != null) {
                         IconButton(onClick = { onEdit(classId) }) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_edit),
-                                contentDescription = "TR_Editar clase",
+                                contentDescription = stringResource(R.string.mapita_text_152),
                             )
                         }
                         IconButton(onClick = viewModel::askDelete) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_delete),
-                                contentDescription = "TR_Eliminar clase",
+                                contentDescription = stringResource(R.string.mapita_text_180),
                             )
                         }
                     }
@@ -108,17 +110,17 @@ fun ClassDetailScreen(
             uiState.isLoading -> LoadingView(modifier = contentModifier)
 
             uiState.loadError -> MessageView(
-                title = "TR_No se pudo cargar la clase",
-                body = "TR_Revisa tu conexión a internet e inténtalo de nuevo.",
-                actionLabel = "TR_Reintentar",
+                title = stringResource(R.string.mapita_text_154),
+                body = stringResource(R.string.mapita_text_125),
+                actionLabel = stringResource(R.string.mapita_text_126),
                 onAction = viewModel::observeClass,
                 modifier = contentModifier,
             )
 
             item == null -> MessageView(
-                title = "TR_Esta clase ya no existe",
-                body = "TR_Es posible que se haya eliminado.",
-                actionLabel = "TR_Volver al horario",
+                title = stringResource(R.string.mapita_text_181),
+                body = stringResource(R.string.mapita_text_182),
+                actionLabel = stringResource(R.string.mapita_text_183),
                 onAction = onBack,
                 modifier = contentModifier,
             )
@@ -155,9 +157,9 @@ private fun ClassDetailContent(
     val areaId = scheduleClass.areaId
 
     val areaText = when {
-        areaId == null -> "TR_Sin ubicación"
+        areaId == null -> stringResource(R.string.mapita_text_184)
         area != null -> areaDisplayName(area)
-        else -> "TR_Área no disponible"
+        else -> stringResource(R.string.mapita_text_157)
     }
 
     Column(
@@ -201,18 +203,18 @@ private fun ClassDetailContent(
                 Column(modifier = Modifier.padding(vertical = 8.dp)) {
                     DetailRow(
                         iconRes = R.drawable.ic_schedule,
-                        label = "TR_Horario",
+                        label = stringResource(R.string.mapita_text_106),
                         value = daysLabel(scheduleClass.days),
                         secondaryValue = formatTimeRange(scheduleClass.startMinutes, scheduleClass.endMinutes),
                     )
                     DetailRow(
                         iconRes = R.drawable.ic_place,
-                        label = "TR_Salón",
-                        value = scheduleClass.room.ifBlank { "TR_Sin salón" },
+                        label = stringResource(R.string.mapita_text_185),
+                        value = scheduleClass.room.ifBlank { stringResource(R.string.mapita_text_186) },
                     )
                     DetailRow(
                         iconRes = R.drawable.ic_map,
-                        label = "TR_Ubicación en el mapa",
+                        label = stringResource(R.string.mapita_text_187),
                         value = areaText,
                     )
                 }
@@ -230,11 +232,11 @@ private fun ClassDetailContent(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("TR_Ir al salón")
+                Text(stringResource(R.string.mapita_text_188))
             }
             if (areaId == null) {
                 Text(
-                    text = "TR_Para trazar la ruta, edita la clase y elige su ubicación en el mapa.",
+                    text = stringResource(R.string.mapita_text_189),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -293,7 +295,7 @@ private fun DeleteClassDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("TR_¿Eliminar clase?") },
+        title = { Text(stringResource(R.string.mapita_text_190)) },
         text = {
             Column {
                 Text(
@@ -301,7 +303,7 @@ private fun DeleteClassDialog(
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Spacer(Modifier.height(8.dp))
-                Text("TR_Se quitará de tu horario en todos los días en que se repite. Esta acción no se puede deshacer.")
+                Text(stringResource(R.string.mapita_text_191))
             }
         },
         confirmButton = {
@@ -309,24 +311,25 @@ private fun DeleteClassDialog(
                 if (isDeleting) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("TR_Eliminar")
+                    Text(stringResource(R.string.mapita_text_133))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !isDeleting) {
-                Text("TR_Cancelar")
+                Text(stringResource(R.string.mapita_text_119))
             }
         },
     )
 }
 
 /** "Name · Building", or only the name when the area has no building. */
+@Composable
 private fun areaDisplayName(area: AreaOption): String =
-    if (area.building.isBlank()) area.name else "${area.name} · ${area.building}"
+    if (area.building.isBlank()) area.localizedName() else "${area.localizedName()} · ${area.building}"
 
 /** @Composable on purpose: these texts become stringResource(...) when they move to strings.xml. */
 @Composable
 private fun classDetailMessageText(message: ClassDetailMessage): String = when (message) {
-    ClassDetailMessage.DELETE_FAILED -> "TR_No se pudo eliminar la clase. Revisa tu conexión e inténtalo de nuevo."
+    ClassDetailMessage.DELETE_FAILED -> stringResource(R.string.mapita_text_192)
 }

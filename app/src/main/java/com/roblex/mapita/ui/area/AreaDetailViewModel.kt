@@ -1,5 +1,7 @@
 package com.roblex.mapita.ui.area
 
+import androidx.annotation.StringRes
+import com.roblex.mapita.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roblex.mapita.data.model.Area
@@ -18,7 +20,7 @@ data class AreaDetailUiState(
     val area: Area? = null,
     val isLoading: Boolean = false,
     val reviews: List<Review> = emptyList(),
-    val errorMessage: String? = null,
+    @StringRes val errorMessage: Int? = null,
     val currentUid: String? = null,
     /** Only members (verified institutional email) can write. Visitors only read. */
     val canWrite: Boolean = false,
@@ -27,7 +29,7 @@ data class AreaDetailUiState(
     /** Id of the review being edited, or null when the form creates a new one. */
     val editingReviewId: String? = null,
     val isSaving: Boolean = false,
-    val actionError: String? = null,
+    @StringRes val actionError: Int? = null,
     /** Review waiting for the delete confirmation. */
     val pendingDeleteId: String? = null,
 ) {
@@ -73,7 +75,7 @@ class AreaDetailViewModel(
         _uiState.value = AreaDetailUiState(
             area = area,
             isLoading = area != null,
-            errorMessage = if (area == null) "TR_No se encontró esta área." else null,
+            errorMessage = if (area == null) R.string.mapita_text_298 else null,
             currentUid = user?.uid,
             canWrite = user != null && !user.isAnonymous && user.isEmailVerified,
         )
@@ -89,7 +91,7 @@ class AreaDetailViewModel(
                         onFailure = {
                             state.copy(
                                 isLoading = false,
-                                errorMessage = "TR_No se pudieron cargar las reseñas. Revisa tu conexión o inicia sesión de nuevo.",
+                                errorMessage = R.string.mapita_text_299,
                             )
                         },
                     )
@@ -130,7 +132,7 @@ class AreaDetailViewModel(
         val user = authRepository.currentUser
         if (user == null || user.isAnonymous) {
             _uiState.update {
-                it.copy(actionError = "TR_Inicia sesión con tu correo institucional para escribir reseñas.")
+                it.copy(actionError = R.string.mapita_text_283)
             }
             return
         }
@@ -153,7 +155,7 @@ class AreaDetailViewModel(
                     onFailure = {
                         current.copy(
                             isSaving = false,
-                            actionError = "TR_No se pudo guardar la reseña. Inténtalo de nuevo.",
+                            actionError = R.string.mapita_text_300,
                         )
                     },
                 )
@@ -191,7 +193,7 @@ class AreaDetailViewModel(
                     onFailure = {
                         current.copy(
                             isSaving = false,
-                            actionError = "TR_No se pudo eliminar la reseña. Inténtalo de nuevo.",
+                            actionError = R.string.mapita_text_301,
                         )
                     },
                 )

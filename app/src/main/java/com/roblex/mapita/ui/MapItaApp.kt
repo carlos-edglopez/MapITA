@@ -5,6 +5,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -70,8 +72,10 @@ fun MapItaApp(
         bottomNavItems.filter { it.route != Routes.SCHEDULE }
     }
 
+    val expiredPassMessage = stringResource(R.string.mapita_text_000)
+
     // Send the user back to Login when the session ends (sign-out or expired visitor pass).
-    LaunchedEffect(sessionViewModel, navController) {
+    LaunchedEffect(sessionViewModel, navController, expiredPassMessage) {
         sessionViewModel.events.collect { event ->
             if (navController.currentDestination?.route !in authRoutes) {
                 navController.clearAndNavigate(Routes.LOGIN)
@@ -79,7 +83,7 @@ fun MapItaApp(
             if (event == SessionEvent.PASS_EXPIRED) {
                 launch {
                     snackbarHostState.showSnackbar(
-                        "TR_Tu pase de visitante venció. Escanea un nuevo código QR para volver a entrar.",
+                        expiredPassMessage,
                     )
                 }
             }

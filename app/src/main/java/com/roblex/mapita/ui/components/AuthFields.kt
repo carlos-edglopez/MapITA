@@ -8,6 +8,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,7 +27,7 @@ fun EmailField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    label: String = "TR_Correo electrónico",
+    label: String? = null,
     isError: Boolean = false,
     enabled: Boolean = true,
     imeAction: ImeAction = ImeAction.Next,
@@ -37,7 +38,7 @@ fun EmailField(
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
-        label = { Text(label) },
+        label = { Text(label ?: stringResource(R.string.email)) },
         placeholder = { Text("usuario@aguascalientes.tecnm.mx") }, // Example address, not translated.
         isError = isError,
         singleLine = true,
@@ -52,7 +53,7 @@ fun PasswordField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    label: String = "TR_Contraseña",
+    label: String? = null,
     isError: Boolean = false,
     enabled: Boolean = true,
     imeAction: ImeAction = ImeAction.Done,
@@ -65,7 +66,7 @@ fun PasswordField(
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
-        label = { Text(label) },
+        label = { Text(label ?: stringResource(R.string.password)) },
         isError = isError,
         singleLine = true,
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -75,7 +76,7 @@ fun PasswordField(
             IconButton(onClick = { visible = !visible }) {
                 Icon(
                     painter = painterResource(if (visible) R.drawable.ic_visibility_off else R.drawable.ic_visibility),
-                    contentDescription = if (visible) "TR_Ocultar contraseña" else "TR_Mostrar contraseña",
+                    contentDescription = if (visible) stringResource(R.string.hide_password) else stringResource(R.string.show_password),
                 )
             }
         },

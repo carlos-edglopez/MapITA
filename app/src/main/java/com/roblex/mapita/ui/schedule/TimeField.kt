@@ -14,6 +14,7 @@ import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -99,12 +100,12 @@ private fun ClassTimePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
             TextButton(onClick = { onConfirm(state.hour * 60 + state.minute) }) {
-                Text("TR_Aceptar")
+                Text(stringResource(R.string.mapita_text_118))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("TR_Cancelar")
+                Text(stringResource(R.string.mapita_text_119))
             }
         },
         text = {

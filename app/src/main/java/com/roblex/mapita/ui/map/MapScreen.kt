@@ -26,6 +26,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -189,11 +190,11 @@ private fun AreaPanel(
                 viewModel = areaViewModel,
                 modifier = Modifier.weight(1f),
                 headerActions = {
-                    TextButton(onClick = onOpenDetail) { Text(text = "TR_Ver más") }
+                    TextButton(onClick = onOpenDetail) { Text(text = stringResource(R.string.mapita_text_242)) }
                     IconButton(onClick = onClose) {
                         Icon(
                             painter = painterResource(R.drawable.ic_close),
-                            contentDescription = "TR_Cerrar",
+                            contentDescription = stringResource(R.string.mapita_text_243),
                         )
                     }
                 },

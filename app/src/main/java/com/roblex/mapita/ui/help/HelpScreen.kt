@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -49,7 +50,7 @@ fun HelpScreen(
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopBar(title = "TR_Ayuda", onBack = onBack) },
+        topBar = { TopBar(title = stringResource(R.string.mapita_text_081), onBack = onBack) },
         // MapItaApp already applies the system bar insets.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->
@@ -124,93 +125,93 @@ private fun FaqCard(
 }
 
 /**
- * FAQ content. It is @Composable on purpose: when the TR_ texts move to strings.xml
+ * FAQ content. It is @Composable on purpose: because the translations live in strings.xml
  * they become stringResource(...) calls, which need a composable context.
- * Each TR_ text is a single literal (no "+" concatenation) so the grep finds it whole.
+ * Texts are localized through resources.
  */
 @Composable
 private fun faqSections(): List<FaqSection> = listOf(
     FaqSection(
-        title = "TR_Cuenta y acceso",
+        title = stringResource(R.string.mapita_text_082),
         entries = listOf(
             FaqEntry(
-                question = "TR_¿Qué es MapITA?",
-                answer = "TR_MapITA te ayuda a orientarte dentro del Instituto Tecnológico de Aguascalientes: consulta el mapa del campus, la información de cada área, rutas entre dos puntos y tu horario de clases.",
+                question = stringResource(R.string.mapita_text_083),
+                answer = stringResource(R.string.mapita_text_084),
             ),
             FaqEntry(
-                question = "TR_¿Quién puede usar MapITA?",
-                answer = "TR_Alumnos y docentes con un correo institucional @aguascalientes.tecnm.mx. Las personas externas pueden entrar como visitantes con un código QR que les da el instituto.",
+                question = stringResource(R.string.mapita_text_085),
+                answer = stringResource(R.string.mapita_text_086),
             ),
             FaqEntry(
-                question = "TR_¿Cómo creo mi cuenta?",
-                answer = "TR_En la pantalla de inicio de sesión, elige crear una cuenta y usa tu correo institucional. Te enviaremos un enlace de verificación; abre ese enlace y vuelve a la app para continuar.",
+                question = stringResource(R.string.mapita_text_087),
+                answer = stringResource(R.string.mapita_text_088),
             ),
             FaqEntry(
-                question = "TR_No me llegó el correo de verificación",
-                answer = "TR_Revisa la carpeta de spam o correo no deseado. Si no aparece, solicita un nuevo correo desde la pantalla de verificación.",
+                question = stringResource(R.string.mapita_text_089),
+                answer = stringResource(R.string.mapita_text_090),
             ),
             FaqEntry(
-                question = "TR_Olvidé mi contraseña",
-                answer = "TR_En la pantalla de inicio de sesión, elige restablecer la contraseña y escribe tu correo institucional. Recibirás un enlace para crear una nueva.",
+                question = stringResource(R.string.mapita_text_091),
+                answer = stringResource(R.string.mapita_text_092),
             ),
             FaqEntry(
-                question = "TR_¿Cómo entro como visitante?",
-                answer = "TR_En la pantalla de inicio de sesión, escanea el código QR que te dio el instituto. El pase es temporal: cuando vence, la app te regresa al inicio de sesión.",
+                question = stringResource(R.string.mapita_text_093),
+                answer = stringResource(R.string.mapita_text_094),
             ),
             FaqEntry(
-                question = "TR_¿Qué puedo hacer como visitante?",
-                answer = "TR_Puedes ver el mapa, la información y las reseñas de cada área, y trazar rutas. El horario y la opción de escribir reseñas son solo para alumnos y docentes.",
+                question = stringResource(R.string.mapita_text_095),
+                answer = stringResource(R.string.mapita_text_096),
             ),
         ),
     ),
     FaqSection(
-        title = "TR_Mapa y rutas",
+        title = stringResource(R.string.mapita_text_097),
         entries = listOf(
             FaqEntry(
-                question = "TR_¿Cómo encuentro un área?",
-                answer = "TR_En el mapa, usa la búsqueda o los filtros, o toca un marcador para ver la información del área.",
+                question = stringResource(R.string.mapita_text_098),
+                answer = stringResource(R.string.mapita_text_099),
             ),
             FaqEntry(
-                question = "TR_¿Cómo llego a un lugar?",
-                answer = "TR_Abre el área y elige cómo llegar. Después selecciona tu punto de partida y la app dibujará la ruta en el mapa.",
+                question = stringResource(R.string.mapita_text_100),
+                answer = stringResource(R.string.mapita_text_101),
             ),
             FaqEntry(
-                question = "TR_¿MapITA usa mi ubicación?",
-                answer = "TR_No. La app no usa GPS; tú eliges el punto de partida de cada ruta.",
+                question = stringResource(R.string.mapita_text_102),
+                answer = stringResource(R.string.mapita_text_103),
             ),
             FaqEntry(
-                question = "TR_¿Cómo escribo una reseña?",
-                answer = "TR_Abre un área y agrega tu reseña con una calificación y un comentario. Después puedes editarla o eliminarla.",
+                question = stringResource(R.string.mapita_text_104),
+                answer = stringResource(R.string.mapita_text_105),
             ),
         ),
     ),
     FaqSection(
-        title = "TR_Horario",
+        title = stringResource(R.string.mapita_text_106),
         entries = listOf(
             FaqEntry(
-                question = "TR_¿Cómo agrego mis clases?",
-                answer = "TR_En la pestaña Horario, agrega una clase con su materia, día, hora y salón. Para editarla o eliminarla, ábrela desde tu horario.",
+                question = stringResource(R.string.mapita_text_107),
+                answer = stringResource(R.string.mapita_text_108),
             ),
             FaqEntry(
-                question = "TR_¿Cómo llego al salón de una clase?",
-                answer = "TR_Abre la clase y elige ir al salón. La app abrirá la ruta con ese salón como destino.",
+                question = stringResource(R.string.mapita_text_109),
+                answer = stringResource(R.string.mapita_text_110),
             ),
         ),
     ),
     FaqSection(
-        title = "TR_Configuración y soporte",
+        title = stringResource(R.string.mapita_text_111),
         entries = listOf(
             FaqEntry(
-                question = "TR_¿Cómo cambio el idioma o el tema?",
-                answer = "TR_Ve a Perfil y abre Configuración. Puedes elegir español, inglés o portugués, y tema claro u oscuro.",
+                question = stringResource(R.string.mapita_text_112),
+                answer = stringResource(R.string.mapita_text_113),
             ),
             FaqEntry(
-                question = "TR_¿Cómo cambio mi contraseña?",
-                answer = "TR_Ve a Perfil y elige cambiar contraseña. Por seguridad, primero tendrás que escribir tu contraseña actual.",
+                question = stringResource(R.string.mapita_text_114),
+                answer = stringResource(R.string.mapita_text_115),
             ),
             FaqEntry(
-                question = "TR_¿Cómo reporto un problema?",
-                answer = "TR_Ve a Perfil y abre Contacto. Puedes escribirnos por correo, WhatsApp o SMS.",
+                question = stringResource(R.string.mapita_text_116),
+                answer = stringResource(R.string.mapita_text_117),
             ),
         ),
     ),

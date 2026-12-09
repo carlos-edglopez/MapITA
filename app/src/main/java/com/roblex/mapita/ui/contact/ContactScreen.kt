@@ -21,6 +21,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -32,7 +33,7 @@ import com.roblex.mapita.R
 import com.roblex.mapita.ui.components.TopBar
 import kotlinx.coroutines.launch
 
-/** Contact data. Not user-facing text to translate, so it is not marked with TR_. */
+/** Contact data. Contact data are not user-facing text. */
 private object ContactInfo {
     // Instituto Tecnológico de Aguascalientes
     const val ITA_PHONE = "+524499105002"
@@ -68,12 +69,12 @@ fun ContactScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    val noAppMessage = "TR_No se encontró una app para abrir esta acción"
+    val noAppMessage = stringResource(R.string.mapita_text_233)
     val sections = contactSections()
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopBar(title = "TR_Contacto", onBack = onBack) },
+        topBar = { TopBar(title = stringResource(R.string.mapita_text_208), onBack = onBack) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         // MapItaApp already applies the system bar insets.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -116,30 +117,30 @@ fun ContactScreen(
 }
 
 /**
- * Builds the contact options. It is @Composable on purpose: when the TR_ texts move to
+ * Builds the contact options. It is @Composable on purpose: when the translated texts use
  * strings.xml they become stringResource(...) calls, which need a composable context.
  */
 @Composable
 private fun contactSections(): List<ContactSection> = listOf(
     ContactSection(
-        title = "TR_Instituto Tecnológico de Aguascalientes",
+        title = stringResource(R.string.mapita_text_234),
         items = listOf(
             ContactItem(
                 iconRes = R.drawable.ic_phone,
-                title = "TR_Llamar",
+                title = stringResource(R.string.mapita_text_235),
                 detail = ContactInfo.ITA_PHONE_DISPLAY,
                 // ACTION_DIAL opens the dialer with the number; no CALL_PHONE permission needed.
                 intent = Intent(Intent.ACTION_DIAL, "tel:${ContactInfo.ITA_PHONE}".toUri()),
             ),
             ContactItem(
                 iconRes = R.drawable.ic_open_in_new,
-                title = "TR_Sitio web",
+                title = stringResource(R.string.mapita_text_236),
                 detail = ContactInfo.ITA_WEBSITE.removePrefix("https://"),
                 intent = Intent(Intent.ACTION_VIEW, ContactInfo.ITA_WEBSITE.toUri()),
             ),
             ContactItem(
                 iconRes = R.drawable.ic_place,
-                title = "TR_Ver en el mapa",
+                title = stringResource(R.string.mapita_text_237),
                 detail = ContactInfo.ITA_ADDRESS,
                 intent = Intent(
                     Intent.ACTION_VIEW,
@@ -149,16 +150,16 @@ private fun contactSections(): List<ContactSection> = listOf(
         ),
     ),
     ContactSection(
-        title = "TR_Soporte de MapITA",
+        title = stringResource(R.string.mapita_text_238),
         items = listOf(
             ContactItem(
                 iconRes = R.drawable.ic_email,
-                title = "TR_Enviar correo",
+                title = stringResource(R.string.mapita_text_239),
                 detail = ContactInfo.SUPPORT_EMAIL,
                 // "mailto:" limits the chooser to email apps.
                 intent = Intent(Intent.ACTION_SENDTO, "mailto:".toUri()).apply {
                     putExtra(Intent.EXTRA_EMAIL, arrayOf(ContactInfo.SUPPORT_EMAIL))
-                    putExtra(Intent.EXTRA_SUBJECT, "TR_Soporte MapITA")
+                    putExtra(Intent.EXTRA_SUBJECT, stringResource(R.string.mapita_text_240))
                 },
             ),
             ContactItem(
@@ -170,7 +171,7 @@ private fun contactSections(): List<ContactSection> = listOf(
             ),
             ContactItem(
                 iconRes = R.drawable.ic_sms,
-                title = "TR_Enviar SMS",
+                title = stringResource(R.string.mapita_text_241),
                 detail = ContactInfo.SUPPORT_PHONE_DISPLAY,
                 intent = Intent(Intent.ACTION_SENDTO, "smsto:${ContactInfo.SUPPORT_PHONE}".toUri()),
             ),

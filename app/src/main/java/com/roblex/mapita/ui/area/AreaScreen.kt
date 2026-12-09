@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -25,13 +27,13 @@ fun AreaScreen(
     LaunchedEffect(areaId) { areaViewModel.load(areaId) }
 
     Column(modifier = modifier.fillMaxSize()) {
-        TopBar(title = "TR_Detalle del área", onBack = onBack)
+        TopBar(title = stringResource(R.string.mapita_text_281), onBack = onBack)
         AreaDetailContent(
             viewModel = areaViewModel,
             modifier = Modifier.weight(1f),
             headerActions = {
                 FilledTonalButton(onClick = { onNavigateToRoute(areaId) }) {
-                    Text(text = "TR_Cómo llegar")
+                    Text(text = stringResource(R.string.mapita_text_282))
                 }
             },
         )

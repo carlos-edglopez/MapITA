@@ -29,6 +29,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +43,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.roblex.mapita.data.model.Area
 import com.roblex.mapita.data.model.Review
 import com.roblex.mapita.ui.components.AreaMarkerDot
+import com.roblex.mapita.ui.components.localizedTitle
+import com.roblex.mapita.ui.components.localizedName
+import com.roblex.mapita.ui.components.localizedLabel
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -87,7 +92,7 @@ fun AreaDetailContent(
                 )
             } else {
                 Text(
-                    text = "TR_Inicia sesión con tu correo institucional para escribir reseñas.",
+                    text = stringResource(R.string.mapita_text_283),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -103,12 +108,12 @@ fun AreaDetailContent(
             }
 
             errorMessage != null -> item(key = "error") {
-                ErrorMessage(message = errorMessage, onRetry = viewModel::retry)
+                ErrorMessage(message = stringResource(errorMessage), onRetry = viewModel::retry)
             }
 
             uiState.reviews.isEmpty() -> item(key = "empty") {
                 Text(
-                    text = "TR_Aún no hay reseñas de esta área.",
+                    text = stringResource(R.string.mapita_text_284),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -129,13 +134,13 @@ fun AreaDetailContent(
     if (uiState.pendingDeleteId != null) {
         AlertDialog(
             onDismissRequest = viewModel::dismissDelete,
-            title = { Text(text = "TR_Eliminar reseña") },
-            text = { Text(text = "TR_¿Seguro que quieres eliminar tu reseña? Esta acción no se puede deshacer.") },
+            title = { Text(text = stringResource(R.string.mapita_text_285)) },
+            text = { Text(text = stringResource(R.string.mapita_text_286)) },
             confirmButton = {
-                TextButton(onClick = viewModel::confirmDelete) { Text(text = "TR_Eliminar") }
+                TextButton(onClick = viewModel::confirmDelete) { Text(text = stringResource(R.string.mapita_text_133)) }
             },
             dismissButton = {
-                TextButton(onClick = viewModel::dismissDelete) { Text(text = "TR_Cancelar") }
+                TextButton(onClick = viewModel::dismissDelete) { Text(text = stringResource(R.string.mapita_text_119)) }
             },
         )
     }
@@ -151,16 +156,16 @@ private fun AreaHeader(area: Area?, actions: @Composable RowScope.() -> Unit) {
                     AreaMarkerDot(type = area.type)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = area.title,
+                        text = area.localizedTitle(),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                     )
                 }
                 if (area.hasCode) {
-                    Text(text = area.name, style = MaterialTheme.typography.bodyLarge)
+                    Text(text = area.localizedName(), style = MaterialTheme.typography.bodyLarge)
                 }
                 Text(
-                    text = area.type.label,
+                    text = area.type.localizedLabel(),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -174,7 +179,7 @@ private fun AreaHeader(area: Area?, actions: @Composable RowScope.() -> Unit) {
 private fun ReviewsSummary(average: Double?, count: Int) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = "TR_Reseñas",
+            text = stringResource(R.string.mapita_text_287),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f),
         )
@@ -203,7 +208,7 @@ private fun ReviewForm(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = if (state.isEditing) "TR_Editar tu reseña" else "TR_Escribe una reseña",
+            text = if (state.isEditing) stringResource(R.string.mapita_text_288) else stringResource(R.string.mapita_text_289),
             style = MaterialTheme.typography.titleSmall,
         )
         RatingSelector(rating = state.draftRating, enabled = !state.isSaving, onRatingChange = onRatingChange)
@@ -212,7 +217,7 @@ private fun ReviewForm(
             onValueChange = onTextChange,
             modifier = Modifier.fillMaxWidth(),
             enabled = !state.isSaving,
-            placeholder = { Text(text = "TR_Cuéntanos qué te pareció esta área") },
+            placeholder = { Text(text = stringResource(R.string.mapita_text_290)) },
             supportingText = { Text(text = "${state.draftText.length}/${Review.MAX_TEXT_LENGTH}") },
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             minLines = 2,
@@ -220,7 +225,7 @@ private fun ReviewForm(
         )
         state.actionError?.let { message ->
             Text(
-                text = message,
+                text = stringResource(message),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
             )
@@ -231,14 +236,14 @@ private fun ReviewForm(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (state.isEditing) {
-                TextButton(onClick = onCancel, enabled = !state.isSaving) { Text(text = "TR_Cancelar") }
+                TextButton(onClick = onCancel, enabled = !state.isSaving) { Text(text = stringResource(R.string.mapita_text_119)) }
                 Spacer(modifier = Modifier.width(8.dp))
             }
             Button(onClick = onSubmit, enabled = state.canSubmit) {
                 if (state.isSaving) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text(text = if (state.isEditing) "TR_Guardar cambios" else "TR_Publicar")
+                    Text(text = if (state.isEditing) stringResource(R.string.mapita_text_291) else stringResource(R.string.mapita_text_292))
                 }
             }
         }
@@ -255,7 +260,7 @@ private fun RatingSelector(rating: Int, enabled: Boolean, onRatingChange: (Int) 
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .clickable(enabled = enabled, onClickLabel = "TR_Calificar con $value de ${Review.MAX_RATING}") {
+                    .clickable(enabled = enabled, onClickLabel = stringResource(R.string.mapita_text_293, value, Review.MAX_RATING)) {
                         onRatingChange(value)
                     }
                     .padding(4.dp),
@@ -277,9 +282,9 @@ private fun ReviewItem(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = when {
-                        isMine -> "TR_Tú"
+                        isMine -> stringResource(R.string.mapita_text_294)
                         review.authorName.isNotBlank() -> review.authorName
-                        else -> "TR_Usuario"
+                        else -> stringResource(R.string.mapita_text_295)
                     },
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
@@ -294,7 +299,7 @@ private fun ReviewItem(
             }
             val details = listOfNotNull(
                 review.createdAtMillis?.let { formatDate(it) },
-                if (review.edited) "TR_Editada" else null,
+                if (review.edited) stringResource(R.string.mapita_text_296) else null,
             ).joinToString(" · ")
             if (details.isNotEmpty()) {
                 Text(
@@ -306,13 +311,13 @@ private fun ReviewItem(
             Text(text = review.text, style = MaterialTheme.typography.bodyMedium)
             if (isMine) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onEdit, enabled = actionsEnabled) { Text(text = "TR_Editar") }
+                    TextButton(onClick = onEdit, enabled = actionsEnabled) { Text(text = stringResource(R.string.mapita_text_297)) }
                     TextButton(
                         onClick = onDelete,
                         enabled = actionsEnabled,
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     ) {
-                        Text(text = "TR_Eliminar")
+                        Text(text = stringResource(R.string.mapita_text_133))
                     }
                 }
             }
@@ -328,7 +333,7 @@ private fun ErrorMessage(message: String, onRetry: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.error,
         )
-        TextButton(onClick = onRetry) { Text(text = "TR_Reintentar") }
+        TextButton(onClick = onRetry) { Text(text = stringResource(R.string.mapita_text_126)) }
     }
 }
 

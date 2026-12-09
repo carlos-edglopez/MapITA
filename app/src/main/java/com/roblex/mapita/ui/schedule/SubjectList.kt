@@ -22,6 +22,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,7 +85,7 @@ private fun SubjectCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = subject.teacher.ifBlank { "TR_Sin docente" },
+                    text = subject.teacher.ifBlank { stringResource(R.string.mapita_text_176) },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -94,13 +95,13 @@ private fun SubjectCard(
             IconButton(onClick = onEdit) {
                 Icon(
                     painter = painterResource(R.drawable.ic_edit),
-                    contentDescription = "TR_Editar materia",
+                    contentDescription = stringResource(R.string.mapita_text_177),
                 )
             }
             IconButton(onClick = onDelete) {
                 Icon(
                     painter = painterResource(R.drawable.ic_delete),
-                    contentDescription = "TR_Eliminar materia",
+                    contentDescription = stringResource(R.string.mapita_text_178),
                 )
             }
         }

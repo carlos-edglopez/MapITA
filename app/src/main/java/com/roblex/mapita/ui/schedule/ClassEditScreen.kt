@@ -26,6 +26,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import com.roblex.mapita.ui.components.localizedName
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -74,7 +76,7 @@ fun ClassEditScreen(
         modifier = modifier,
         topBar = {
             TopBar(
-                title = if (uiState.isEditing) "TR_Editar clase" else "TR_Nueva clase",
+                title = if (uiState.isEditing) stringResource(R.string.mapita_text_152) else stringResource(R.string.mapita_text_153),
                 onBack = onBack,
             )
         },
@@ -87,9 +89,9 @@ fun ClassEditScreen(
             uiState.isLoading -> LoadingView(modifier = contentModifier)
 
             uiState.loadError -> MessageView(
-                title = "TR_No se pudo cargar la clase",
-                body = "TR_Es posible que se haya eliminado o que no haya conexión a internet.",
-                actionLabel = "TR_Reintentar",
+                title = stringResource(R.string.mapita_text_154),
+                body = stringResource(R.string.mapita_text_155),
+                actionLabel = stringResource(R.string.mapita_text_126),
                 onAction = viewModel::load,
                 modifier = contentModifier,
             )
@@ -137,10 +139,15 @@ private fun ClassForm(
     val showDaysError = uiState.showErrors && uiState.daysError
     val showTimeError = uiState.showErrors && uiState.timeError
 
-    val noAreaLabel = "TR_Ninguna"
+    val noAreaLabel = stringResource(R.string.mapita_text_156)
     val areaLabel = when {
         uiState.areaId == null -> noAreaLabel
-        else -> uiState.selectedArea?.let { areaOptionLabel(it) } ?: "TR_Área no disponible"
+        else -> uiState.selectedArea?.let { areaOptionLabel(it) } ?: stringResource(R.string.mapita_text_157)
+    }
+    // SelectField.optionLabel is a regular callback, so resolve localized names here.
+    val areaOptionLabels = mutableMapOf<String, String>()
+    for (area in uiState.areas) {
+        areaOptionLabels[area.id] = areaOptionLabel(area)
     }
 
     Column(
@@ -160,15 +167,15 @@ private fun ClassForm(
             // ---------- Subject ----------
             Column {
                 SelectField(
-                    label = "TR_Materia",
+                    label = stringResource(R.string.mapita_text_158),
                     selectedLabel = uiState.selectedSubject?.name.orEmpty(),
                     options = uiState.subjects,
                     optionLabel = { it.name },
                     onSelect = { onSelectSubject(it.id) },
                     isError = showSubjectError,
                     supportingText = when {
-                        uiState.subjects.isEmpty() -> "TR_Aún no tienes materias. Crea una nueva."
-                        showSubjectError -> "TR_Selecciona una materia"
+                        uiState.subjects.isEmpty() -> stringResource(R.string.mapita_text_159)
+                        showSubjectError -> stringResource(R.string.mapita_text_160)
                         else -> null
                     },
                     enabled = enabled,
@@ -181,18 +188,18 @@ private fun ClassForm(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("TR_Nueva materia")
+                    Text(stringResource(R.string.mapita_text_161))
                 }
             }
 
             // ---------- Weekly frequency ----------
             Column {
                 Text(
-                    text = "TR_Días de la semana",
+                    text = stringResource(R.string.mapita_text_162),
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Text(
-                    text = "TR_La clase se repite cada semana en los días que elijas.",
+                    text = stringResource(R.string.mapita_text_163),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -205,7 +212,7 @@ private fun ClassForm(
                 )
                 if (showDaysError) {
                     Text(
-                        text = "TR_Selecciona al menos un día",
+                        text = stringResource(R.string.mapita_text_164),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(top = 8.dp),
@@ -217,14 +224,14 @@ private fun ClassForm(
             Column {
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     TimeField(
-                        label = "TR_Inicio",
+                        label = stringResource(R.string.mapita_text_165),
                         minutes = uiState.startMinutes,
                         onTimeSelected = onStartChange,
                         enabled = enabled,
                         modifier = Modifier.weight(1f),
                     )
                     TimeField(
-                        label = "TR_Fin",
+                        label = stringResource(R.string.mapita_text_166),
                         minutes = uiState.endMinutes,
                         onTimeSelected = onEndChange,
                         isError = showTimeError,
@@ -234,7 +241,7 @@ private fun ClassForm(
                 }
                 if (showTimeError) {
                     Text(
-                        text = "TR_La hora de fin debe ser posterior a la de inicio",
+                        text = stringResource(R.string.mapita_text_167),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(top = 8.dp),
@@ -246,8 +253,8 @@ private fun ClassForm(
             OutlinedTextField(
                 value = uiState.room,
                 onValueChange = onRoomChange,
-                label = { Text("TR_Salón (opcional)") },
-                placeholder = { Text("TR_Ej. Aula 12") },
+                label = { Text(stringResource(R.string.mapita_text_168)) },
+                placeholder = { Text(stringResource(R.string.mapita_text_169)) },
                 singleLine = true,
                 enabled = enabled,
                 keyboardOptions = KeyboardOptions(
@@ -258,15 +265,15 @@ private fun ClassForm(
             )
 
             SelectField<AreaOption?>(
-                label = "TR_Ubicación en el mapa (opcional)",
+                label = stringResource(R.string.mapita_text_170),
                 selectedLabel = areaLabel,
                 options = listOf(null) + uiState.areas,
-                optionLabel = { area -> area?.let { areaOptionLabel(it) } ?: noAreaLabel },
+                optionLabel = { area -> area?.let { areaOptionLabels[it.id] ?: it.name } ?: noAreaLabel },
                 onSelect = onSelectArea,
                 supportingText = if (uiState.areas.isEmpty()) {
-                    "TR_No hay áreas disponibles por ahora."
+                    stringResource(R.string.mapita_text_171)
                 } else {
-                    "TR_Permite usar «Ir al salón» para trazar la ruta en el mapa."
+                    stringResource(R.string.mapita_text_172)
                 },
                 enabled = enabled && uiState.areas.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth(),
@@ -280,7 +287,7 @@ private fun ClassForm(
                 if (uiState.isSaving) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("TR_Guardar clase")
+                    Text(stringResource(R.string.mapita_text_173))
                 }
             }
         }
@@ -288,12 +295,13 @@ private fun ClassForm(
 }
 
 /** "Name · Building", or only the name when the area has no building. */
+@Composable
 private fun areaOptionLabel(area: AreaOption): String =
-    if (area.building.isBlank()) area.name else "${area.name} · ${area.building}"
+    if (area.building.isBlank()) area.localizedName() else "${area.localizedName()} · ${area.building}"
 
 /** @Composable on purpose: these texts become stringResource(...) when they move to strings.xml. */
 @Composable
 private fun classEditMessageText(message: ClassEditMessage): String = when (message) {
-    ClassEditMessage.SAVE_FAILED -> "TR_No se pudo guardar la clase. Revisa tu conexión e inténtalo de nuevo."
-    ClassEditMessage.SUBJECT_SAVE_FAILED -> "TR_No se pudo crear la materia. Revisa tu conexión e inténtalo de nuevo."
+    ClassEditMessage.SAVE_FAILED -> stringResource(R.string.mapita_text_174)
+    ClassEditMessage.SUBJECT_SAVE_FAILED -> stringResource(R.string.mapita_text_175)
 }

@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -257,7 +258,7 @@ fun CampusMap(
                 ) {
                     Image(
                         painter = painter,
-                        contentDescription = "TR_Mapa del campus del Instituto Tecnológico de Aguascalientes",
+                        contentDescription = stringResource(R.string.mapita_text_067),
                         contentScale = ContentScale.FillBounds,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -312,6 +313,7 @@ private fun AreaMarker(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val markerDescription = area.localizedTitle()
     Box(
         modifier = modifier
             .graphicsLayer {
@@ -321,7 +323,7 @@ private fun AreaMarker(
             }
             .size(MarkerTouchSize)
             .clip(CircleShape)
-            .semantics { contentDescription = area.title }
+            .semantics { contentDescription = markerDescription }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -376,11 +378,11 @@ private fun MapControls(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 IconButton(onClick = onZoomIn, enabled = zoomInEnabled) {
-                    Icon(painter = painterResource(R.drawable.ic_add), contentDescription = "TR_Acercar")
+                    Icon(painter = painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.mapita_text_068))
                 }
                 HorizontalDivider(modifier = Modifier.width(24.dp))
                 IconButton(onClick = onZoomOut, enabled = zoomOutEnabled) {
-                    Icon(painter = painterResource(R.drawable.ic_remove), contentDescription = "TR_Alejar")
+                    Icon(painter = painterResource(R.drawable.ic_remove), contentDescription = stringResource(R.string.mapita_text_069))
                 }
             }
         }
@@ -392,7 +394,7 @@ private fun MapControls(
             IconButton(onClick = onRecenter) {
                 Icon(
                     painter = painterResource(R.drawable.ic_recenter),
-                    contentDescription = "TR_Volver al centro del campus",
+                    contentDescription = stringResource(R.string.mapita_text_070),
                 )
             }
         }
@@ -412,11 +414,11 @@ private fun MapLegend(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            LegendItem(type = AreaType.CLASSROOM, label = "TR_Aulas, laboratorios y edificios")
-            LegendItem(type = AreaType.ACCESS, label = "TR_Accesos")
-            LegendItem(type = AreaType.PARKING, label = "TR_Estacionamientos")
+            LegendItem(type = AreaType.CLASSROOM, label = stringResource(R.string.mapita_text_071))
+            LegendItem(type = AreaType.ACCESS, label = stringResource(R.string.mapita_text_072))
+            LegendItem(type = AreaType.PARKING, label = stringResource(R.string.mapita_text_073))
             Text(
-                text = "TR_Imagen satelital: © Google",
+                text = stringResource(R.string.mapita_text_074),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

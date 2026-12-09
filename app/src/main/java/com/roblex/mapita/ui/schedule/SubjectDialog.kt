@@ -22,6 +22,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -63,7 +64,7 @@ fun SubjectDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isSaving) onDismiss() },
-        title = { Text(if (subject == null) "TR_Nueva materia" else "TR_Editar materia") },
+        title = { Text(if (subject == null) stringResource(R.string.mapita_text_161) else stringResource(R.string.mapita_text_177)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -72,10 +73,10 @@ fun SubjectDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { if (it.length <= SUBJECT_TEXT_MAX_LENGTH) name = it },
-                    label = { Text("TR_Nombre de la materia") },
+                    label = { Text(stringResource(R.string.mapita_text_193)) },
                     isError = nameError,
                     supportingText = if (nameError) {
-                        { Text("TR_Escribe el nombre de la materia") }
+                        { Text(stringResource(R.string.mapita_text_194)) }
                     } else {
                         null
                     },
@@ -90,7 +91,7 @@ fun SubjectDialog(
                 OutlinedTextField(
                     value = teacher,
                     onValueChange = { if (it.length <= SUBJECT_TEXT_MAX_LENGTH) teacher = it },
-                    label = { Text("TR_Docente (opcional)") },
+                    label = { Text(stringResource(R.string.mapita_text_195)) },
                     singleLine = true,
                     enabled = !isSaving,
                     keyboardOptions = KeyboardOptions(
@@ -100,7 +101,7 @@ fun SubjectDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
-                    text = "TR_Color",
+                    text = stringResource(R.string.mapita_text_196),
                     style = MaterialTheme.typography.labelLarge,
                 )
                 SubjectColorPicker(
@@ -120,13 +121,13 @@ fun SubjectDialog(
                 if (isSaving) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("TR_Guardar")
+                    Text(stringResource(R.string.mapita_text_197))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !isSaving) {
-                Text("TR_Cancelar")
+                Text(stringResource(R.string.mapita_text_119))
             }
         },
     )
@@ -140,6 +141,7 @@ private fun SubjectColorPicker(
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val colorDescription = stringResource(R.string.mapita_text_198)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -169,7 +171,7 @@ private fun SubjectColorPicker(
                         role = Role.RadioButton,
                         onClick = { onSelect(index) },
                     )
-                    .semantics { contentDescription = "TR_Color de la materia" },
+                    .semantics { contentDescription = colorDescription },
                 contentAlignment = Alignment.Center,
             ) {
                 if (selected) {

@@ -12,6 +12,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.roblex.mapita.ui.components.TopBar
@@ -70,7 +72,7 @@ fun LegalScreen(
 }
 
 /**
- * Picks the document for [type]. It is @Composable on purpose: when the TR_ texts move to
+ * Picks the document for [type]. It is @Composable on purpose: when the translated texts use
  * strings.xml they become stringResource(...) calls, which need a composable context.
  */
 @Composable
@@ -81,96 +83,96 @@ private fun legalDocument(type: String): LegalDocument = when (type) {
 }
 
 // TODO(phase F): provisional texts. Review them with the team before the release build.
-// Each TR_ text is a single literal (no "+" concatenation) so the grep finds it whole.
+// Texts are localized through resources.
 
 @Composable
 private fun termsDocument() = LegalDocument(
-    title = "TR_Términos y condiciones",
-    lastUpdated = "TR_Última actualización: diciembre de 2026",
+    title = stringResource(R.string.mapita_text_210),
+    lastUpdated = stringResource(R.string.mapita_text_244),
     sections = listOf(
         LegalSection(
-            heading = "TR_1. Aceptación",
-            body = "TR_Al usar MapITA aceptas estos términos. Si no estás de acuerdo con ellos, no uses la app.",
+            heading = stringResource(R.string.mapita_text_245),
+            body = stringResource(R.string.mapita_text_246),
         ),
         LegalSection(
-            heading = "TR_2. Propósito de la app",
-            body = "TR_MapITA es un proyecto académico desarrollado por estudiantes del Instituto Tecnológico de Aguascalientes para ayudar a orientarse dentro del campus. No es una app oficial del instituto.",
+            heading = stringResource(R.string.mapita_text_247),
+            body = stringResource(R.string.mapita_text_248),
         ),
         LegalSection(
-            heading = "TR_3. Cuentas y acceso",
-            body = "TR_Las cuentas son para alumnos y docentes con un correo institucional verificado. Eres responsable de mantener tu contraseña en secreto. Los visitantes entran con un pase QR temporal que deja de funcionar cuando vence o se desactiva.",
+            heading = stringResource(R.string.mapita_text_249),
+            body = stringResource(R.string.mapita_text_250),
         ),
         LegalSection(
-            heading = "TR_4. Reseñas",
-            body = "TR_Las reseñas deben ser respetuosas y estar relacionadas con el área que describen. No publiques datos personales, insultos ni contenido ofensivo. El equipo puede eliminar las reseñas que no cumplan estas reglas.",
+            heading = stringResource(R.string.mapita_text_251),
+            body = stringResource(R.string.mapita_text_252),
         ),
         LegalSection(
-            heading = "TR_5. Exactitud de la información",
-            body = "TR_El mapa, las rutas y la información de las áreas son orientativos y pueden no reflejar cambios recientes en el campus, como obras o accesos cerrados. Sigue siempre las indicaciones del personal y la señalización del instituto.",
+            heading = stringResource(R.string.mapita_text_253),
+            body = stringResource(R.string.mapita_text_254),
         ),
         LegalSection(
-            heading = "TR_6. Limitación de responsabilidad",
-            body = "TR_La app se ofrece tal como está, sin garantías de disponibilidad ni de funcionamiento continuo. El equipo no se hace responsable de retrasos, extravíos ni otros inconvenientes derivados de su uso.",
+            heading = stringResource(R.string.mapita_text_255),
+            body = stringResource(R.string.mapita_text_256),
         ),
         LegalSection(
-            heading = "TR_7. Cambios",
-            body = "TR_Estos términos pueden cambiar. La fecha de la última actualización aparece al inicio de esta pantalla.",
+            heading = stringResource(R.string.mapita_text_257),
+            body = stringResource(R.string.mapita_text_258),
         ),
         LegalSection(
-            heading = "TR_8. Contacto",
-            body = "TR_Si tienes dudas sobre estos términos, escríbenos desde la sección Contacto de tu perfil.",
+            heading = stringResource(R.string.mapita_text_259),
+            body = stringResource(R.string.mapita_text_260),
         ),
     ),
 )
 
 @Composable
 private fun privacyDocument() = LegalDocument(
-    title = "TR_Aviso de privacidad",
-    lastUpdated = "TR_Última actualización: diciembre de 2026",
+    title = stringResource(R.string.mapita_text_211),
+    lastUpdated = stringResource(R.string.mapita_text_244),
     sections = listOf(
         LegalSection(
-            heading = "TR_1. Datos que recopilamos",
-            body = "TR_Alumnos y docentes: nombre y correo institucional. Visitantes: un identificador anónimo y el pase QR que usaron. Además, las clases que agregas a tu horario y las reseñas que publicas.",
+            heading = stringResource(R.string.mapita_text_261),
+            body = stringResource(R.string.mapita_text_262),
         ),
         LegalSection(
-            heading = "TR_2. Datos que no recopilamos",
-            body = "TR_MapITA no usa tu ubicación ni la cámara: el código QR se lee con el escáner de Google y la app solo recibe su contenido.",
+            heading = stringResource(R.string.mapita_text_263),
+            body = stringResource(R.string.mapita_text_264),
         ),
         LegalSection(
-            heading = "TR_3. Para qué los usamos",
-            body = "TR_Para iniciar sesión, mostrar tu horario, publicar tus reseñas con tu autoría y controlar la vigencia de los pases de visitante. No vendemos ni compartimos tus datos con fines comerciales.",
+            heading = stringResource(R.string.mapita_text_265),
+            body = stringResource(R.string.mapita_text_266),
         ),
         LegalSection(
-            heading = "TR_4. Dónde se guardan",
-            body = "TR_Los datos se guardan en Firebase, un servicio de Google, y están protegidos con reglas de seguridad para que cada persona solo pueda modificar su propia información. La app también usa Google Analytics for Firebase, que registra datos de uso de la app y del dispositivo.",
+            heading = stringResource(R.string.mapita_text_267),
+            body = stringResource(R.string.mapita_text_268),
         ),
         LegalSection(
-            heading = "TR_5. Preferencias en tu dispositivo",
-            body = "TR_El tema y el idioma que eliges se guardan solo en tu teléfono.",
+            heading = stringResource(R.string.mapita_text_269),
+            body = stringResource(R.string.mapita_text_270),
         ),
         LegalSection(
-            heading = "TR_6. Cuánto tiempo los conservamos",
-            body = "TR_Los datos de los visitantes y su cuenta anónima se eliminan cuando el pase vence. Los datos de alumnos y docentes se conservan mientras su cuenta exista.",
+            heading = stringResource(R.string.mapita_text_271),
+            body = stringResource(R.string.mapita_text_272),
         ),
         LegalSection(
-            heading = "TR_7. Tus derechos",
-            body = "TR_Puedes editar o eliminar tus clases y reseñas en cualquier momento. Para pedir que eliminemos tu cuenta y tus datos, escríbenos desde la sección Contacto de tu perfil.",
+            heading = stringResource(R.string.mapita_text_273),
+            body = stringResource(R.string.mapita_text_274),
         ),
     ),
 )
 
 @Composable
 private fun licenseDocument() = LegalDocument(
-    title = "TR_Licencias",
-    lastUpdated = "TR_Última actualización: diciembre de 2026",
+    title = stringResource(R.string.mapita_text_212),
+    lastUpdated = stringResource(R.string.mapita_text_244),
     sections = listOf(
         LegalSection(
             heading = "MapITA",
-            body = "TR_© 2026 Equipo MapITA. Proyecto académico del Instituto Tecnológico de Aguascalientes. Todos los derechos reservados.",
+            body = stringResource(R.string.mapita_text_275),
         ),
         LegalSection(
-            heading = "TR_Software de terceros",
-            body = "TR_MapITA usa las siguientes bibliotecas. Cada una conserva su propia licencia.",
+            heading = stringResource(R.string.mapita_text_276),
+            body = stringResource(R.string.mapita_text_277),
         ),
         LegalSection(
             heading = "Android Jetpack (AndroidX, Compose, Navigation, Lifecycle)",
@@ -186,15 +188,15 @@ private fun licenseDocument() = LegalDocument(
         ),
         LegalSection(
             heading = "Firebase Android SDK (Auth, Firestore, Analytics)",
-            body = "TR_Apache License 2.0. Algunos componentes, como Analytics, se distribuyen bajo los términos de Google.",
+            body = stringResource(R.string.mapita_text_278),
         ),
         LegalSection(
             heading = "Google Play services (code scanner)",
             body = "Android Software Development Kit License",
         ),
         LegalSection(
-            heading = "TR_Texto de las licencias",
-            body = "TR_Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0\nAndroid SDK License: https://developer.android.com/studio/terms",
+            heading = stringResource(R.string.mapita_text_279),
+            body = stringResource(R.string.mapita_text_280),
         ),
     ),
 )

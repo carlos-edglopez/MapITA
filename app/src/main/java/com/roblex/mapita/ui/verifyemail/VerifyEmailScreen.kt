@@ -8,6 +8,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -52,8 +54,8 @@ fun VerifyEmailScreen(
     }
 
     AuthLayout(
-        title = "TR_Verifica tu correo",
-        subtitle = "TR_Te enviamos un enlace de verificación. Ábrelo desde tu correo y después regresa a la app.",
+        title = stringResource(R.string.verify_email),
+        subtitle = stringResource(R.string.verify_email_help),
         modifier = modifier,
     ) {
         Text(
@@ -63,7 +65,7 @@ fun VerifyEmailScreen(
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
-            text = "TR_Si no lo encuentras, revisa la carpeta de spam o correo no deseado.",
+            text = stringResource(R.string.check_spam),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -73,7 +75,7 @@ fun VerifyEmailScreen(
         AuthMessageText(message = uiState.message, modifier = Modifier.fillMaxWidth())
 
         LoadingButton(
-            text = "TR_Ya verifiqué mi correo",
+            text = stringResource(R.string.email_verified),
             onClick = { viewModel.checkVerified() },
             loading = uiState.isChecking,
             enabled = !uiState.isResending,
@@ -87,9 +89,9 @@ fun VerifyEmailScreen(
             if (uiState.isResending) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             } else if (uiState.resendCooldownSeconds > 0) {
-                Text("TR_Reenviar correo (${uiState.resendCooldownSeconds} s)")
+                Text(stringResource(R.string.resend_email_timer, uiState.resendCooldownSeconds))
             } else {
-                Text("TR_Reenviar correo")
+                Text(stringResource(R.string.resend_email))
             }
         }
         TextButton(
@@ -97,7 +99,7 @@ fun VerifyEmailScreen(
             enabled = !uiState.isBusy,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("TR_Usar otra cuenta")
+            Text(stringResource(R.string.use_another_account))
         }
     }
 }

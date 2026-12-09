@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -51,7 +52,7 @@ fun AreaSearchBar(
             IconButton(onClick = onClear) {
                 Icon(
                     painter = painterResource(R.drawable.ic_close),
-                    contentDescription = "TR_Borrar búsqueda",
+                    contentDescription = stringResource(R.string.mapita_text_064),
                 )
             }
         }
@@ -75,7 +76,7 @@ fun AreaSearchBar(
                 .onFocusChanged { state -> if (state.isFocused) onFocused() },
             placeholder = {
                 Text(
-                    text = "TR_Buscar aula, laboratorio, acceso o estacionamiento",
+                    text = stringResource(R.string.mapita_text_065),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -116,7 +117,7 @@ fun AreaSearchResults(
     ) {
         if (results.isEmpty()) {
             Text(
-                text = "TR_No se encontraron resultados",
+                text = stringResource(R.string.mapita_text_066),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -128,11 +129,11 @@ fun AreaSearchResults(
                 items(results, key = { it.id }) { area ->
                     ListItem(
                         headlineContent = {
-                            Text(text = area.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(text = area.localizedTitle(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         },
                         supportingContent = {
                             Text(
-                                text = if (area.hasCode) area.name else area.type.label,
+                                text = if (area.hasCode) area.localizedName() else area.type.localizedLabel(),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )

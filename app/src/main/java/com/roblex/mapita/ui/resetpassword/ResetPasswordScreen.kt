@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -36,8 +38,8 @@ fun ResetPasswordScreen(
     }
 
     AuthLayout(
-        title = "TR_Restablecer contraseña",
-        subtitle = "TR_Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña.",
+        title = stringResource(R.string.reset_password),
+        subtitle = stringResource(R.string.reset_password_help),
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -54,7 +56,7 @@ fun ResetPasswordScreen(
 
         if (uiState.emailSent) {
             Text(
-                text = "TR_Revisa también la carpeta de spam. Después de cambiarla, inicia sesión con tu nueva contraseña.",
+                text = stringResource(R.string.reset_check_spam),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -64,9 +66,9 @@ fun ResetPasswordScreen(
 
         LoadingButton(
             text = when {
-                uiState.cooldownSeconds > 0 -> "TR_Reenviar enlace (${uiState.cooldownSeconds} s)"
-                uiState.emailSent -> "TR_Reenviar enlace"
-                else -> "TR_Enviar enlace"
+                uiState.cooldownSeconds > 0 -> stringResource(R.string.resend_link_timer, uiState.cooldownSeconds)
+                uiState.emailSent -> stringResource(R.string.resend_link)
+                else -> stringResource(R.string.send_link)
             },
             onClick = submit,
             loading = uiState.isSending,
@@ -78,7 +80,7 @@ fun ResetPasswordScreen(
             enabled = !uiState.isSending,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("TR_Volver a iniciar sesión")
+            Text(stringResource(R.string.back_to_sign_in))
         }
     }
 }

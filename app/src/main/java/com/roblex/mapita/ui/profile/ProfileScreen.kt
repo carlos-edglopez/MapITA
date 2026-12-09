@@ -30,6 +30,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,7 +74,7 @@ fun ProfileScreen(
     Scaffold(
         modifier = modifier,
         // Top-level screen (bottom bar): no back button.
-        topBar = { TopBar(title = "TR_Perfil") },
+        topBar = { TopBar(title = stringResource(R.string.mapita_text_207)) },
         // MapItaApp already applies the system bar insets.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->
@@ -142,27 +143,27 @@ private fun ProfileContent(
 
         // Account (members only: visitors have no password)
         if (!isVisitor) {
-            MenuItem(R.drawable.ic_lock, "TR_Cambiar contraseña", onChangePassword)
+            MenuItem(R.drawable.ic_lock, stringResource(R.string.mapita_text_199), onChangePassword)
         }
-        MenuItem(R.drawable.ic_settings, "TR_Configuración", onOpenSettings)
-        MenuItem(R.drawable.ic_chat, "TR_Contacto", onOpenContact)
-        MenuItem(R.drawable.ic_help, "TR_Ayuda", onOpenHelp)
+        MenuItem(R.drawable.ic_settings, stringResource(R.string.mapita_text_075), onOpenSettings)
+        MenuItem(R.drawable.ic_chat, stringResource(R.string.mapita_text_208), onOpenContact)
+        MenuItem(R.drawable.ic_help, stringResource(R.string.mapita_text_081), onOpenHelp)
 
         HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
         Text(
-            text = "TR_Legal",
+            text = stringResource(R.string.mapita_text_209),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
-        MenuItem(R.drawable.ic_description, "TR_Términos y condiciones") {
+        MenuItem(R.drawable.ic_description, stringResource(R.string.mapita_text_210)) {
             onOpenLegal(Routes.LegalType.TERMS)
         }
-        MenuItem(R.drawable.ic_description, "TR_Aviso de privacidad") {
+        MenuItem(R.drawable.ic_description, stringResource(R.string.mapita_text_211)) {
             onOpenLegal(Routes.LegalType.PRIVACY)
         }
-        MenuItem(R.drawable.ic_description, "TR_Licencias") {
+        MenuItem(R.drawable.ic_description, stringResource(R.string.mapita_text_212)) {
             onOpenLegal(Routes.LegalType.LICENSE)
         }
 
@@ -180,7 +181,7 @@ private fun ProfileContent(
             } else {
                 Icon(painterResource(R.drawable.ic_logout), contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (isVisitor) "TR_Salir" else "TR_Cerrar sesión")
+                Text(if (isVisitor) stringResource(R.string.mapita_text_213) else stringResource(R.string.mapita_text_214))
             }
         }
     }
@@ -229,12 +230,12 @@ private fun VisitorHeader(uiState: ProfileUiState) {
                 tint = MaterialTheme.colorScheme.primary,
             )
             Column {
-                Text(text = "TR_Visitante", style = MaterialTheme.typography.titleLarge)
+                Text(text = stringResource(R.string.mapita_text_215), style = MaterialTheme.typography.titleLarge)
                 if (uiState.passName.isNotBlank()) {
                     Text(text = uiState.passName, style = MaterialTheme.typography.bodyMedium)
                 }
                 Text(
-                    text = "TR_Tiempo restante: ${formatRemaining(uiState.remainingMillis)}",
+                    text = stringResource(R.string.mapita_text_216, formatRemaining(uiState.remainingMillis)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -250,7 +251,7 @@ private fun HeaderError(uiState: ProfileUiState, onRetry: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         AuthMessageText(message = uiState.error)
-        OutlinedButton(onClick = onRetry) { Text("TR_Reintentar") }
+        OutlinedButton(onClick = onRetry) { Text(stringResource(R.string.mapita_text_126)) }
     }
 }
 
@@ -299,30 +300,30 @@ private fun SignOutDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (isVisitor) "TR_¿Salir de MapITA?" else "TR_¿Cerrar sesión?") },
+        title = { Text(if (isVisitor) stringResource(R.string.mapita_text_217) else stringResource(R.string.mapita_text_218)) },
         text = {
             Text(
                 if (isVisitor) {
-                    "TR_Para volver a entrar tendrás que escanear de nuevo el código QR, si el pase sigue vigente."
+                    stringResource(R.string.mapita_text_219)
                 } else {
-                    "TR_Tendrás que volver a escribir tu correo y contraseña para entrar."
+                    stringResource(R.string.mapita_text_220)
                 },
             )
         },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text(if (isVisitor) "TR_Salir" else "TR_Cerrar sesión")
+                Text(if (isVisitor) stringResource(R.string.mapita_text_213) else stringResource(R.string.mapita_text_214))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("TR_Cancelar") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.mapita_text_119)) }
         },
     )
 }
 
 /**
  * "1 h 05 min" when an hour or more is left, otherwise "4 min 09 s".
- * Not marked with TR_: h, min and s are the same in Spanish, English and Portuguese.
+ * Not translated: h, min and s are the same in Spanish, English and Portuguese.
  */
 private fun formatRemaining(millis: Long): String {
     val totalSeconds = millis / 1_000

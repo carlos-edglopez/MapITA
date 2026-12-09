@@ -6,6 +6,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.roblex.mapita.R
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
@@ -58,22 +60,22 @@ private fun ChangePasswordContent(
     val enabled = !uiState.isLoading
 
     AuthLayout(
-        title = "TR_Cambiar contraseña",
-        subtitle = "TR_Escribe tu contraseña actual y la nueva. La nueva debe tener al menos ${PasswordRules.MIN_LENGTH} caracteres.",
+        title = stringResource(R.string.mapita_text_199),
+        subtitle = stringResource(R.string.mapita_text_200, PasswordRules.MIN_LENGTH),
         onBack = onBack,
         modifier = modifier,
     ) {
         PasswordField(
             value = uiState.currentPassword,
             onValueChange = onCurrentPasswordChange,
-            label = "TR_Contraseña actual",
+            label = stringResource(R.string.mapita_text_201),
             isError = uiState.isCurrentPasswordWrong,
             enabled = enabled,
             imeAction = ImeAction.Next,
         )
         if (uiState.isCurrentPasswordWrong) {
             Text(
-                text = "TR_La contraseña actual es incorrecta.",
+                text = stringResource(R.string.mapita_text_202),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -81,7 +83,7 @@ private fun ChangePasswordContent(
         PasswordField(
             value = uiState.newPassword,
             onValueChange = onNewPasswordChange,
-            label = "TR_Nueva contraseña",
+            label = stringResource(R.string.mapita_text_203),
             isError = uiState.message == AuthMessage.WEAK_PASSWORD,
             enabled = enabled,
             imeAction = ImeAction.Next,
@@ -89,7 +91,7 @@ private fun ChangePasswordContent(
         PasswordField(
             value = uiState.confirmPassword,
             onValueChange = onConfirmPasswordChange,
-            label = "TR_Confirmar nueva contraseña",
+            label = stringResource(R.string.mapita_text_204),
             isError = uiState.message == AuthMessage.PASSWORDS_DO_NOT_MATCH,
             enabled = enabled,
             imeAction = ImeAction.Done,
@@ -97,7 +99,7 @@ private fun ChangePasswordContent(
         )
         AuthMessageText(message = uiState.message, modifier = Modifier.fillMaxWidth())
         LoadingButton(
-            text = "TR_Guardar",
+            text = stringResource(R.string.mapita_text_197),
             onClick = onSubmit,
             loading = uiState.isLoading,
             modifier = Modifier.fillMaxWidth(),
@@ -110,10 +112,10 @@ private fun ChangePasswordContent(
 private fun PasswordChangedDialog(onDone: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDone,
-        title = { Text("TR_Contraseña actualizada") },
-        text = { Text("TR_Usa tu nueva contraseña la próxima vez que inicies sesión.") },
+        title = { Text(stringResource(R.string.mapita_text_205)) },
+        text = { Text(stringResource(R.string.mapita_text_206)) },
         confirmButton = {
-            TextButton(onClick = onDone) { Text("TR_Aceptar") }
+            TextButton(onClick = onDone) { Text(stringResource(R.string.mapita_text_118)) }
         },
     )
 }

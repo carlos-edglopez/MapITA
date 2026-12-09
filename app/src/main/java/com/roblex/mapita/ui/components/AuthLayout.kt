@@ -13,12 +13,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.roblex.mapita.R
 import com.roblex.mapita.ui.theme.MapITATheme
 import com.roblex.mapita.util.AuthMessage
 
@@ -76,15 +78,15 @@ fun AuthLayout(
 private fun AuthLayoutPreview() {
     MapITATheme {
         AuthLayout(
-            title = "TR_Iniciar sesión",
-            subtitle = "TR_Entra con tu correo institucional",
+            title = stringResource(R.string.sign_in),
+            subtitle = stringResource(R.string.preview_email_subtitle),
             onBack = {},
         ) {
             EmailField(value = "", onValueChange = {})
             PasswordField(value = "secret", onValueChange = {})
             AuthMessageText(message = AuthMessage.WRONG_CREDENTIALS, modifier = Modifier.fillMaxWidth())
-            LoadingButton(text = "TR_Entrar", onClick = {}, loading = false, modifier = Modifier.fillMaxWidth())
-            LoadingButton(text = "TR_Entrar", onClick = {}, loading = true, modifier = Modifier.fillMaxWidth())
+            LoadingButton(text = stringResource(R.string.enter), onClick = {}, loading = false, modifier = Modifier.fillMaxWidth())
+            LoadingButton(text = stringResource(R.string.enter), onClick = {}, loading = true, modifier = Modifier.fillMaxWidth())
         }
     }
 }
