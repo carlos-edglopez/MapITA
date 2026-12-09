@@ -71,7 +71,7 @@ fun LoginScreen(
 
     AuthLayout(
         title = "TR_Iniciar sesión",
-        subtitle = "TR_Entra con tu correo institucional.",
+        subtitle = "TR_Entra con tu correo institucional o de Gmail.",
         modifier = modifier,
     ) {
         EmailField(

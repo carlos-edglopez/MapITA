@@ -49,7 +49,7 @@ fun RegisterScreen(
 
     AuthLayout(
         title = "TR_Crear cuenta",
-        subtitle = "TR_Solo para alumnos y docentes con correo @aguascalientes.tecnm.mx.",
+        subtitle = "TR_Usa tu correo institucional (@aguascalientes.tecnm.mx) o una cuenta de Gmail.",
         onBack = onBack,
         modifier = modifier,
     ) {

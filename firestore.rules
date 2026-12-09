@@ -18,7 +18,7 @@ service cloud.firestore {
       return signedIn()
         && request.auth.token.firebase.sign_in_provider == 'password'
         && request.auth.token.email_verified == true
-                && request.auth.token.email.lower().matches('[^@]+@(aguascalientes[.]tecnm[.]mx|gmail[.]com)');
+        && request.auth.token.email.lower().matches('[^@]+@(aguascalientes[.]tecnm[.]mx|gmail[.]com)');
     }
 
     function isAnonymous() {

@@ -35,6 +35,7 @@ fun AuthMessage.text(): String = when (this) {
     AuthMessage.VERIFICATION_EMAIL_SENT -> "TR_Te enviamos un correo de verificación. Revisa también la carpeta de spam."
     AuthMessage.EMAIL_NOT_VERIFIED_YET -> "TR_Tu correo aún no está verificado. Abre el enlace que te enviamos."
     AuthMessage.RESET_EMAIL_SENT -> "TR_Si existe una cuenta con ese correo, te enviamos un enlace para restablecer tu contraseña."
+    AuthMessage.NOT_INSTITUTIONAL_EMAIL -> "TR_Usa tu correo institucional (@aguascalientes.tecnm.mx) o una cuenta de Gmail."
 }
 
 /** Shows [message] in the error color, or in the primary color for confirmations. Shows nothing if null. */

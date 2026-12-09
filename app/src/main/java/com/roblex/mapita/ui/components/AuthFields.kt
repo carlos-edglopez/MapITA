@@ -26,7 +26,7 @@ fun EmailField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    label: String = "TR_Correo institucional",
+    label: String = "TR_Correo electrónico",
     isError: Boolean = false,
     enabled: Boolean = true,
     imeAction: ImeAction = ImeAction.Next,
