@@ -86,7 +86,8 @@ qrPasses/{passId}                name, expiresAt (Timestamp), active (Boolean), 
 visitors/{uid}                   passId, joinedAt
 areas/{areaId}                   name, description, building, x, y (0..1 on the campus image), ...
 areas/{areaId}/reviews/{id}      authorUid, rating, text, createdAt
-schedules/{uid}/classes/{id}     subject, day, start, end, room, areaId
+schedules/{uid}/subjects/{id}    name, teacher, colorIndex
+schedules/{uid}/classes/{id}     subjectId, days (ISO 1..7), start, end (minutes), room, areaId
 ```
 - `areas` and `qrPasses` are read-only for the app. They are created and edited in the Firebase console.
 - Security rules enforce visitor expiration with server time (`request.time`). Do not rely only on client checks.

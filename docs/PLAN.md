@@ -22,7 +22,7 @@
     - `qrPasses/{passId}`: name, expiresAt, active (se crea en la consola)
     - `visitors/{uid}`: passId, joinedAt
     - `areas/{areaId}`: name, description, building, x, y, ... (se crea en la consola) y la subcolección `reviews/{reviewId}` (authorUid, rating, text, createdAt)
-    - `schedules/{uid}`: la subcolección `classes/{classId}` (subject, day, start, end, room, areaId)
+    - `schedules/{uid}`: las subcolecciones `subjects/{subjectId}` (name, teacher, colorIndex) y `classes/{classId}` (subjectId, days, start, end, room, areaId). `days` es una lista ISO (1 = lunes ... 7 = domingo); `start` y `end` son minutos desde la medianoche.
 
 ## Navegación (definida en `main` antes de separar las ramas)
 Todas las rutas están en `util/Routes.kt` y todas las pantallas ya están registradas en `ui/MapItaApp.kt` con una pantalla temporal. Cada integrante solo reemplaza el contenido de sus pantallas; no hace falta tocar `MapItaApp.kt` ni `Routes.kt`.
