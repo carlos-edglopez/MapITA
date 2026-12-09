@@ -1,16 +1,39 @@
 package com.roblex.mapita.ui.area
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import com.roblex.mapita.ui.components.PlaceholderScreen
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.roblex.mapita.ui.components.TopBar
 
-// Placeholder (phase C): replace with the real screen and its ViewModel in your branch.
+/**
+ * Full-screen area detail (opened from "See more" in the map panel).
+ * Same content as the panel, plus "How to get there", which opens the route screen.
+ */
 @Composable
 fun AreaScreen(
     areaId: String,
     onNavigateToRoute: (areaId: String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    areaViewModel: AreaDetailViewModel = viewModel(),
 ) {
-    PlaceholderScreen(name = "Area: $areaId", modifier = modifier)
+    LaunchedEffect(areaId) { areaViewModel.load(areaId) }
+
+    Column(modifier = modifier.fillMaxSize()) {
+        TopBar(title = "TR_Detalle del área", onBack = onBack)
+        AreaDetailContent(
+            viewModel = areaViewModel,
+            modifier = Modifier.weight(1f),
+            headerActions = {
+                FilledTonalButton(onClick = { onNavigateToRoute(areaId) }) {
+                    Text(text = "TR_Cómo llegar")
+                }
+            },
+        )
+    }
 }
