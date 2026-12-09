@@ -1,5 +1,6 @@
 package com.roblex.mapita.data.repository
 
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.UserProfileChangeRequest
@@ -89,6 +90,21 @@ class AuthRepository(
     /** With email enumeration protection it succeeds even if the account does not exist. */
     suspend fun sendPasswordReset(email: String): Result<Unit> = suspendRunCatching {
         auth.sendPasswordResetEmail(InstitutionalEmail.normalize(email)).await()
+        Unit
+    }
+
+    /**
+     * Changes the password of the signed-in member. Firebase only allows it after a recent sign-in,
+     * so it re-authenticates with [currentPassword] first (no need to sign out and back in).
+     * Errors: wrong current password -> FirebaseAuthInvalidCredentialsException,
+     * weak new password -> FirebaseAuthWeakPasswordException (both mapped by toAuthMessage()).
+     * ViewModels validate [newPassword] with PasswordRules before calling this.
+     */
+    suspend fun changePassword(currentPassword: String, newPassword: String): Result<Unit> = suspendRunCatching {
+        val user = auth.currentUser ?: error("No signed-in user")
+        val email = user.email ?: error("Only email/password accounts have a password")
+        user.reauthenticate(EmailAuthProvider.getCredential(email, currentPassword)).await()
+        user.updatePassword(newPassword).await()
         Unit
     }
 
