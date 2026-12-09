@@ -1,0 +1,131 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // MEMBER: email/password sign-in with a verified institutional email.
+    function isMember() {
+      return signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('[^@]+@(aguascalientes[.]tecnm[.]mx|gmail[.]com)');
+    }
+
+    function isAnonymous() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    // A pass is valid while it is active and not expired (server time).
+    function passIsValid(passId) {
+      let passPath = /databases/$(database)/documents/qrPasses/$(passId);
+      return exists(passPath)
+        && get(passPath).data.active == true
+        && get(passPath).data.expiresAt > request.time;
+    }
+
+    // VISITOR: anonymous user linked to a pass that is still valid.
+    function isVisitor() {
+      let visitorPath = /databases/$(database)/documents/visitors/$(request.auth.uid);
+      return isAnonymous()
+        && exists(visitorPath)
+        && passIsValid(get(visitorPath).data.passId);
+    }
+
+    // Map, Area (with reviews) and Route: members and valid visitors.
+    function canBrowse() {
+      return isMember() || isVisitor();
+    }
+
+    // ---------- users/{uid}: name, email ----------
+    match /users/{uid} {
+      allow read: if isMember() && isSelf(uid);
+
+      allow create: if isMember() && isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email == request.auth.token.email;
+
+      // Only the name can change (phase E).
+      allow update: if isMember() && isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100;
+
+      allow delete: if false;
+    }
+
+    // ---------- qrPasses/{passId}: created in the console, read-only for the app ----------
+    match /qrPasses/{passId} {
+      // Reading one pass by id is allowed (the id inside the QR works as the key).
+      // Listing is not, so nobody can enumerate passes.
+      allow get: if signedIn();
+      allow list, write: if false;
+    }
+
+    // ---------- visitors/{uid}: passId, joinedAt ----------
+    match /visitors/{uid} {
+      allow get: if isSelf(uid);
+
+      allow create: if isAnonymous() && isSelf(uid)
+        && request.resource.data.keys().hasOnly(['passId', 'joinedAt'])
+        && request.resource.data.passId is string
+        && request.resource.data.joinedAt == request.time
+        && passIsValid(request.resource.data.passId);
+
+      // The visitor deletes it when leaving or when the pass expires.
+      allow delete: if isSelf(uid);
+
+      allow list, update: if false;
+    }
+
+    // ---------- areas/{areaId}: created in the console ----------
+    match /areas/{areaId} {
+      allow read: if canBrowse();
+      allow write: if false;
+
+      // ---------- areas/{areaId}/reviews/{reviewId} ----------
+      match /reviews/{reviewId} {
+        allow read: if canBrowse();
+
+        allow create: if isMember()
+          && request.resource.data.keys().hasAll(['authorUid', 'rating', 'text', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['authorUid', 'authorName', 'rating', 'text', 'createdAt'])
+          && request.resource.data.authorUid == request.auth.uid
+          && validReview(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+
+        allow update: if isMember()
+          && resource.data.authorUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'text', 'updatedAt'])
+          && validReview(request.resource.data);
+
+        allow delete: if isMember() && resource.data.authorUid == request.auth.uid;
+
+        function validReview(data) {
+          return data.rating is number
+            && data.rating >= 1 && data.rating <= 5
+            && data.text is string
+            && data.text.size() <= 500;
+        }
+      }
+    }
+
+    // ---------- schedules/{uid}/classes/{classId}: members only, own schedule ----------
+    match /schedules/{uid}/classes/{classId} {
+      allow read, write: if isMember() && isSelf(uid);
+    }
+
+    // Anything not matched above is denied by default.
+  }
+}

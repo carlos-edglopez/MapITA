@@ -1,0 +1,706 @@
+diff --git a/app/src/main/java/com/roblex/mapita/ui/MapItaApp.kt b/app/src/main/java/com/roblex/mapita/ui/MapItaApp.kt
+index 8be93ab..772fd2e 100644
+--- a/app/src/main/java/com/roblex/mapita/ui/MapItaApp.kt
++++ b/app/src/main/java/com/roblex/mapita/ui/MapItaApp.kt
+@@ -5,16 +5,33 @@ import androidx.compose.material3.Scaffold
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.ui.Modifier
+-import androidx.navigation.NavGraph.Companion.findStartDestination
++import androidx.navigation.NavHostController
++import androidx.navigation.NavType
+ import androidx.navigation.compose.NavHost
+ import androidx.navigation.compose.composable
+ import androidx.navigation.compose.currentBackStackEntryAsState
+ import androidx.navigation.compose.rememberNavController
++import androidx.navigation.navArgument
++import com.roblex.mapita.ui.area.AreaScreen
+ import com.roblex.mapita.ui.components.BottomNavBar
+ import com.roblex.mapita.ui.components.bottomNavItems
++import com.roblex.mapita.ui.contact.ContactScreen
++import com.roblex.mapita.ui.help.HelpScreen
++import com.roblex.mapita.ui.legal.LegalScreen
++import com.roblex.mapita.ui.login.LoginScreen
+ import com.roblex.mapita.ui.map.MapScreen
++import com.roblex.mapita.ui.onboarding.OnboardingScreen
++import com.roblex.mapita.ui.profile.ChangePasswordScreen
+ import com.roblex.mapita.ui.profile.ProfileScreen
++import com.roblex.mapita.ui.register.RegisterScreen
++import com.roblex.mapita.ui.resetpassword.ResetPasswordScreen
++import com.roblex.mapita.ui.route.RouteScreen
++import com.roblex.mapita.ui.schedule.ClassDetailScreen
++import com.roblex.mapita.ui.schedule.ClassEditScreen
+ import com.roblex.mapita.ui.schedule.ScheduleScreen
++import com.roblex.mapita.ui.settings.SettingsScreen
++import com.roblex.mapita.ui.splash.SplashScreen
++import com.roblex.mapita.ui.verifyemail.VerifyEmailScreen
+ import com.roblex.mapita.util.Routes
+ 
+ @Composable
+@@ -26,14 +43,14 @@ fun MapItaApp() {
+     Scaffold(
+         bottomBar = {
+             // Only show the bottom bar on top-level screens (not on Login, Splash, etc.)
++            // TODO(phase B): hide the Schedule item for visitors.
+             if (bottomNavItems.any { it.route == currentRoute }) {
+                 BottomNavBar(
+                     currentRoute = currentRoute,
+                     onItemClick = { route ->
+                         navController.navigate(route) {
+-                            popUpTo(navController.graph.findStartDestination().id) {
+-                                saveState = true
+-                            }
++                            // Map is the root of the main section (Splash/Login are removed from the stack)
++                            popUpTo(Routes.MAP) { saveState = true }
+                             launchSingleTop = true
+                             restoreState = true
+                         }
+@@ -42,14 +59,151 @@ fun MapItaApp() {
+             }
+         },
+     ) { innerPadding ->
++        // TODO(phase B): observe the session here and call navController.clearAndNavigate(Routes.LOGIN)
++        //  when a visitor pass expires or the user signs out.
+         NavHost(
+             navController = navController,
+-            startDestination = Routes.MAP,
++            startDestination = Routes.SPLASH,
+             modifier = Modifier.padding(innerPadding),
+         ) {
+-            composable(Routes.MAP) { MapScreen() }
+-            composable(Routes.SCHEDULE) { ScheduleScreen() }
+-            composable(Routes.PROFILE) { ProfileScreen() }
++            // ---------- Start and authentication (phase B) ----------
++            composable(Routes.SPLASH) {
++                SplashScreen(onFinished = { destination -> navController.clearAndNavigate(destination) })
++            }
++            composable(Routes.ONBOARDING) {
++                OnboardingScreen(onFinished = { navController.clearAndNavigate(Routes.LOGIN) })
++            }
++            composable(Routes.LOGIN) {
++                LoginScreen(
++                    onSignedIn = { navController.clearAndNavigate(Routes.MAP) },
++                    onNeedsVerification = { navController.clearAndNavigate(Routes.VERIFY_EMAIL) },
++                    onNavigateToRegister = { navController.navigate(Routes.REGISTER) },
++                    onNavigateToResetPassword = { navController.navigate(Routes.RESET_PASSWORD) },
++                )
++            }
++            composable(Routes.REGISTER) {
++                RegisterScreen(
++                    onRegistered = { navController.clearAndNavigate(Routes.VERIFY_EMAIL) },
++                    onBack = { navController.popBackStack() },
++                )
++            }
++            composable(Routes.VERIFY_EMAIL) {
++                VerifyEmailScreen(
++                    onVerified = { navController.clearAndNavigate(Routes.MAP) },
++                    onSignedOut = { navController.clearAndNavigate(Routes.LOGIN) },
++                )
++            }
++            composable(Routes.RESET_PASSWORD) {
++                ResetPasswordScreen(onBack = { navController.popBackStack() })
++            }
++
++            // ---------- Map (phase C) ----------
++            composable(Routes.MAP) {
++                MapScreen(
++                    onAreaClick = { areaId -> navController.navigate(Routes.area(areaId)) },
++                    onOpenRoute = { navController.navigate(Routes.route()) },
++                )
++            }
++            composable(
++                route = Routes.AREA,
++                arguments = listOf(navArgument(Routes.Args.AREA_ID) { type = NavType.StringType }),
++            ) { entry ->
++                AreaScreen(
++                    areaId = entry.arguments?.getString(Routes.Args.AREA_ID).orEmpty(),
++                    onNavigateToRoute = { areaId -> navController.navigate(Routes.route(areaId)) },
++                    onBack = { navController.popBackStack() },
++                )
++            }
++            composable(
++                route = Routes.ROUTE,
++                arguments = listOf(
++                    navArgument(Routes.Args.AREA_ID) {
++                        type = NavType.StringType
++                        nullable = true
++                        defaultValue = null
++                    },
++                ),
++            ) { entry ->
++                RouteScreen(
++                    destinationAreaId = entry.arguments?.getString(Routes.Args.AREA_ID),
++                    onBack = { navController.popBackStack() },
++                )
++            }
++
++            // ---------- Schedule (phase D) ----------
++            composable(Routes.SCHEDULE) {
++                ScheduleScreen(
++                    onClassClick = { classId -> navController.navigate(Routes.classDetail(classId)) },
++                    onAddClass = { navController.navigate(Routes.classEdit()) },
++                )
++            }
++            composable(
++                route = Routes.CLASS_DETAIL,
++                arguments = listOf(navArgument(Routes.Args.CLASS_ID) { type = NavType.StringType }),
++            ) { entry ->
++                ClassDetailScreen(
++                    classId = entry.arguments?.getString(Routes.Args.CLASS_ID).orEmpty(),
++                    onEdit = { classId -> navController.navigate(Routes.classEdit(classId)) },
++                    onGoToRoom = { areaId -> navController.navigate(Routes.route(areaId)) },
++                    onBack = { navController.popBackStack() },
++                )
++            }
++            composable(
++                route = Routes.CLASS_EDIT,
++                arguments = listOf(
++                    navArgument(Routes.Args.CLASS_ID) {
++                        type = NavType.StringType
++                        nullable = true
++                        defaultValue = null
++                    },
++                ),
++            ) { entry ->
++                ClassEditScreen(
++                    classId = entry.arguments?.getString(Routes.Args.CLASS_ID),
++                    onBack = { navController.popBackStack() },
++                )
++            }
++
++            // ---------- Profile and extras (phase E) ----------
++            composable(Routes.PROFILE) {
++                ProfileScreen(
++                    onChangePassword = { navController.navigate(Routes.CHANGE_PASSWORD) },
++                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
++                    onOpenContact = { navController.navigate(Routes.CONTACT) },
++                    onOpenHelp = { navController.navigate(Routes.HELP) },
++                    onOpenLegal = { type -> navController.navigate(Routes.legal(type)) },
++                    onSignedOut = { navController.clearAndNavigate(Routes.LOGIN) },
++                )
++            }
++            composable(Routes.CHANGE_PASSWORD) {
++                ChangePasswordScreen(onBack = { navController.popBackStack() })
++            }
++            composable(Routes.SETTINGS) {
++                SettingsScreen(onBack = { navController.popBackStack() })
++            }
++            composable(Routes.CONTACT) {
++                ContactScreen(onBack = { navController.popBackStack() })
++            }
++            composable(Routes.HELP) {
++                HelpScreen(onBack = { navController.popBackStack() })
++            }
++            composable(
++                route = Routes.LEGAL,
++                arguments = listOf(navArgument(Routes.Args.LEGAL_TYPE) { type = NavType.StringType }),
++            ) { entry ->
++                LegalScreen(
++                    type = entry.arguments?.getString(Routes.Args.LEGAL_TYPE) ?: Routes.LegalType.TERMS,
++                    onBack = { navController.popBackStack() },
++                )
++            }
+         }
+     }
+ }
++
++/** Navigates to [route] and clears the whole back stack (used after sign-in, sign-out, splash...). */
++private fun NavHostController.clearAndNavigate(route: String) {
++    navigate(route) {
++        popUpTo(graph.id) { inclusive = true }
++        launchSingleTop = true
++    }
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/area/AreaScreen.kt b/app/src/main/java/com/roblex/mapita/ui/area/AreaScreen.kt
+new file mode 100644
+index 0000000..f1b097a
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/area/AreaScreen.kt
+@@ -0,0 +1,16 @@
++package com.roblex.mapita.ui.area
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase C): replace with the real screen and its ViewModel in your branch.
++@Composable
++fun AreaScreen(
++    areaId: String,
++    onNavigateToRoute: (areaId: String) -> Unit,
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Area: $areaId", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/components/PlaceholderScreen.kt b/app/src/main/java/com/roblex/mapita/ui/components/PlaceholderScreen.kt
+new file mode 100644
+index 0000000..0c79612
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/components/PlaceholderScreen.kt
+@@ -0,0 +1,21 @@
++package com.roblex.mapita.ui.components
++
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++
++/**
++ * Temporary screen used until each member builds the real one.
++ * [name] is a developer label, not user-facing text, so it is not translated.
++ * Delete this file once no screen uses it.
++ */
++@Composable
++fun PlaceholderScreen(name: String, modifier: Modifier = Modifier) {
++    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
++        Text(text = name, style = MaterialTheme.typography.titleLarge)
++    }
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/contact/ContactScreen.kt b/app/src/main/java/com/roblex/mapita/ui/contact/ContactScreen.kt
+new file mode 100644
+index 0000000..e3d1736
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/contact/ContactScreen.kt
+@@ -0,0 +1,14 @@
++package com.roblex.mapita.ui.contact
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase E): replace with the real screen in your branch.
++@Composable
++fun ContactScreen(
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Contact", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/help/HelpScreen.kt b/app/src/main/java/com/roblex/mapita/ui/help/HelpScreen.kt
+new file mode 100644
+index 0000000..60023b4
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/help/HelpScreen.kt
+@@ -0,0 +1,14 @@
++package com.roblex.mapita.ui.help
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase E): replace with the real screen in your branch.
++@Composable
++fun HelpScreen(
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Help", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/legal/LegalScreen.kt b/app/src/main/java/com/roblex/mapita/ui/legal/LegalScreen.kt
+new file mode 100644
+index 0000000..b59f157
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/legal/LegalScreen.kt
+@@ -0,0 +1,16 @@
++package com.roblex.mapita.ui.legal
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase E): replace with the real screen in your branch.
++// [type] is one of Routes.LegalType (terms, privacy, license).
++@Composable
++fun LegalScreen(
++    type: String,
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Legal: $type", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/login/LoginScreen.kt b/app/src/main/java/com/roblex/mapita/ui/login/LoginScreen.kt
+new file mode 100644
+index 0000000..8caca12
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/login/LoginScreen.kt
+@@ -0,0 +1,18 @@
++package com.roblex.mapita.ui.login
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase B): replace with the real screen and its ViewModel in your branch.
++// [onSignedIn] is used for both members (verified email) and visitors (QR pass).
++@Composable
++fun LoginScreen(
++    onSignedIn: () -> Unit,
++    onNeedsVerification: () -> Unit,
++    onNavigateToRegister: () -> Unit,
++    onNavigateToResetPassword: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Login", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/map/MapScreen.kt b/app/src/main/java/com/roblex/mapita/ui/map/MapScreen.kt
+index 74eeee6..c33d88d 100644
+--- a/app/src/main/java/com/roblex/mapita/ui/map/MapScreen.kt
++++ b/app/src/main/java/com/roblex/mapita/ui/map/MapScreen.kt
+@@ -9,9 +9,13 @@ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.res.stringResource
+ import com.roblex.mapita.R
+ 
+-// Placeholder: replace with the real screen and its ViewModel in your branch.
++// Placeholder (phase C): replace with the real screen and its ViewModel in your branch.
+ @Composable
+-fun MapScreen(modifier: Modifier = Modifier) {
++fun MapScreen(
++    onAreaClick: (areaId: String) -> Unit,
++    onOpenRoute: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
+     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+         Text(text = stringResource(R.string.nav_map))
+     }
+diff --git a/app/src/main/java/com/roblex/mapita/ui/onboarding/OnboardingScreen.kt b/app/src/main/java/com/roblex/mapita/ui/onboarding/OnboardingScreen.kt
+new file mode 100644
+index 0000000..a9d90fa
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/onboarding/OnboardingScreen.kt
+@@ -0,0 +1,14 @@
++package com.roblex.mapita.ui.onboarding
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase B): replace with the real screen and its ViewModel in your branch.
++@Composable
++fun OnboardingScreen(
++    onFinished: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Onboarding", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/profile/ChangePasswordScreen.kt b/app/src/main/java/com/roblex/mapita/ui/profile/ChangePasswordScreen.kt
+new file mode 100644
+index 0000000..262cc68
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/profile/ChangePasswordScreen.kt
+@@ -0,0 +1,14 @@
++package com.roblex.mapita.ui.profile
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase E): replace with the real screen and its ViewModel in your branch.
++@Composable
++fun ChangePasswordScreen(
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Change password", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/profile/ProfileScreen.kt b/app/src/main/java/com/roblex/mapita/ui/profile/ProfileScreen.kt
+index 94b53bd..014f191 100644
+--- a/app/src/main/java/com/roblex/mapita/ui/profile/ProfileScreen.kt
++++ b/app/src/main/java/com/roblex/mapita/ui/profile/ProfileScreen.kt
+@@ -9,9 +9,18 @@ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.res.stringResource
+ import com.roblex.mapita.R
+ 
+-// Placeholder: replace with the real screen and its ViewModel in your branch.
++// Placeholder (phase E): replace with the real screen and its ViewModel in your branch.
++// [onOpenLegal] receives one of Routes.LegalType.
+ @Composable
+-fun ProfileScreen(modifier: Modifier = Modifier) {
++fun ProfileScreen(
++    onChangePassword: () -> Unit,
++    onOpenSettings: () -> Unit,
++    onOpenContact: () -> Unit,
++    onOpenHelp: () -> Unit,
++    onOpenLegal: (type: String) -> Unit,
++    onSignedOut: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
+     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+         Text(text = stringResource(R.string.nav_profile))
+     }
+diff --git a/app/src/main/java/com/roblex/mapita/ui/register/RegisterScreen.kt b/app/src/main/java/com/roblex/mapita/ui/register/RegisterScreen.kt
+new file mode 100644
+index 0000000..e8bb3f1
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/register/RegisterScreen.kt
+@@ -0,0 +1,15 @@
++package com.roblex.mapita.ui.register
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase B): replace with the real screen and its ViewModel in your branch.
++@Composable
++fun RegisterScreen(
++    onRegistered: () -> Unit,
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Register", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/resetpassword/ResetPasswordScreen.kt b/app/src/main/java/com/roblex/mapita/ui/resetpassword/ResetPasswordScreen.kt
+new file mode 100644
+index 0000000..24a43a8
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/resetpassword/ResetPasswordScreen.kt
+@@ -0,0 +1,14 @@
++package com.roblex.mapita.ui.resetpassword
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase B): replace with the real screen and its ViewModel in your branch.
++@Composable
++fun ResetPasswordScreen(
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Reset password", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/route/RouteScreen.kt b/app/src/main/java/com/roblex/mapita/ui/route/RouteScreen.kt
+new file mode 100644
+index 0000000..9d0bb37
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/route/RouteScreen.kt
+@@ -0,0 +1,16 @@
++package com.roblex.mapita.ui.route
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase C): replace with the real screen and its ViewModel in your branch.
++// [destinationAreaId] is null when the user opens the route screen without a destination.
++@Composable
++fun RouteScreen(
++    destinationAreaId: String?,
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Route: ${destinationAreaId ?: "-"}", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/schedule/ClassDetailScreen.kt b/app/src/main/java/com/roblex/mapita/ui/schedule/ClassDetailScreen.kt
+new file mode 100644
+index 0000000..b98ad59
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/schedule/ClassDetailScreen.kt
+@@ -0,0 +1,18 @@
++package com.roblex.mapita.ui.schedule
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase D): replace with the real screen and its ViewModel in your branch.
++// [onGoToRoom] receives the class areaId and opens the Route screen.
++@Composable
++fun ClassDetailScreen(
++    classId: String,
++    onEdit: (classId: String) -> Unit,
++    onGoToRoom: (areaId: String) -> Unit,
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Class: $classId", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/schedule/ClassEditScreen.kt b/app/src/main/java/com/roblex/mapita/ui/schedule/ClassEditScreen.kt
+new file mode 100644
+index 0000000..795755e
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/schedule/ClassEditScreen.kt
+@@ -0,0 +1,17 @@
++package com.roblex.mapita.ui.schedule
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase D): replace with the real screen and its ViewModel in your branch.
++// [classId] is null when creating a new class, and set when editing one.
++// Call [onBack] after saving.
++@Composable
++fun ClassEditScreen(
++    classId: String?,
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Edit class: ${classId ?: "new"}", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/schedule/ScheduleScreen.kt b/app/src/main/java/com/roblex/mapita/ui/schedule/ScheduleScreen.kt
+index fa4ef46..d906cd7 100644
+--- a/app/src/main/java/com/roblex/mapita/ui/schedule/ScheduleScreen.kt
++++ b/app/src/main/java/com/roblex/mapita/ui/schedule/ScheduleScreen.kt
+@@ -9,9 +9,13 @@ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.res.stringResource
+ import com.roblex.mapita.R
+ 
+-// Placeholder: replace with the real screen and its ViewModel in your branch.
++// Placeholder (phase D): replace with the real screen and its ViewModel in your branch.
+ @Composable
+-fun ScheduleScreen(modifier: Modifier = Modifier) {
++fun ScheduleScreen(
++    onClassClick: (classId: String) -> Unit,
++    onAddClass: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
+     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+         Text(text = stringResource(R.string.nav_schedule))
+     }
+diff --git a/app/src/main/java/com/roblex/mapita/ui/settings/SettingsScreen.kt b/app/src/main/java/com/roblex/mapita/ui/settings/SettingsScreen.kt
+new file mode 100644
+index 0000000..71454c8
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/settings/SettingsScreen.kt
+@@ -0,0 +1,14 @@
++package com.roblex.mapita.ui.settings
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase E): replace with the real screen and its ViewModel in your branch.
++@Composable
++fun SettingsScreen(
++    onBack: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Settings", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/splash/SplashScreen.kt b/app/src/main/java/com/roblex/mapita/ui/splash/SplashScreen.kt
+new file mode 100644
+index 0000000..5dfbf10
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/splash/SplashScreen.kt
+@@ -0,0 +1,20 @@
++package com.roblex.mapita.ui.splash
++
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++import com.roblex.mapita.util.Routes
++
++// Placeholder (phase B): replace with the real screen and its ViewModel in your branch.
++// [onFinished] receives the destination route decided by the session
++// (Routes.ONBOARDING, Routes.LOGIN, Routes.VERIFY_EMAIL or Routes.MAP).
++@Composable
++fun SplashScreen(
++    onFinished: (destination: String) -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    // Temporary: go straight to the map so the app stays usable while phase B is in progress.
++    LaunchedEffect(Unit) { onFinished(Routes.MAP) }
++    PlaceholderScreen(name = "Splash", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/ui/verifyemail/VerifyEmailScreen.kt b/app/src/main/java/com/roblex/mapita/ui/verifyemail/VerifyEmailScreen.kt
+new file mode 100644
+index 0000000..34c2f8d
+--- /dev/null
++++ b/app/src/main/java/com/roblex/mapita/ui/verifyemail/VerifyEmailScreen.kt
+@@ -0,0 +1,15 @@
++package com.roblex.mapita.ui.verifyemail
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import com.roblex.mapita.ui.components.PlaceholderScreen
++
++// Placeholder (phase B): replace with the real screen and its ViewModel in your branch.
++@Composable
++fun VerifyEmailScreen(
++    onVerified: () -> Unit,
++    onSignedOut: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    PlaceholderScreen(name = "Verify email", modifier = modifier)
++}
+diff --git a/app/src/main/java/com/roblex/mapita/util/Routes.kt b/app/src/main/java/com/roblex/mapita/util/Routes.kt
+index 7b1c7bc..c594845 100644
+--- a/app/src/main/java/com/roblex/mapita/util/Routes.kt
++++ b/app/src/main/java/com/roblex/mapita/util/Routes.kt
+@@ -1,8 +1,70 @@
+ package com.roblex.mapita.util
+ 
+-/** Navigation routes used by the NavHost. Add new screens here. */
++/**
++ * Navigation routes used by the NavHost.
++ *
++ * - Constants are route *patterns* (what `composable(...)` receives).
++ * - Functions build the concrete route to pass to `navController.navigate(...)`.
++ * - Argument names live in [Args] so screens read them with the same key.
++ */
+ object Routes {
++
++    // Argument keys shared by route patterns and screens
++    object Args {
++        const val AREA_ID = "areaId"
++        const val CLASS_ID = "classId"
++        const val LEGAL_TYPE = "type"
++    }
++
++    // ---------- Start and authentication (phase B) ----------
++    const val SPLASH = "splash"
++    const val ONBOARDING = "onboarding"
++    const val LOGIN = "login"
++    const val REGISTER = "register"
++    const val VERIFY_EMAIL = "verify_email"
++    const val RESET_PASSWORD = "reset_password"
++
++    // ---------- Bottom navigation (top-level destinations) ----------
+     const val MAP = "map"
+     const val SCHEDULE = "schedule"
+     const val PROFILE = "profile"
++
++    // ---------- Map (phase C) ----------
++    /** Area detail with its reviews. Required argument: areaId. */
++    const val AREA = "area/{${Args.AREA_ID}}"
++    fun area(areaId: String) = "area/$areaId"
++
++    /**
++     * Route between two points. The user picks the start point on screen.
++     * Optional argument: destination areaId (from Area or from a schedule class).
++     */
++    const val ROUTE = "route?${Args.AREA_ID}={${Args.AREA_ID}}"
++    fun route(destinationAreaId: String? = null) =
++        if (destinationAreaId == null) "route" else "route?${Args.AREA_ID}=$destinationAreaId"
++
++    // ---------- Schedule (phase D) ----------
++    /** Class detail. Required argument: classId. */
++    const val CLASS_DETAIL = "schedule/class/{${Args.CLASS_ID}}"
++    fun classDetail(classId: String) = "schedule/class/$classId"
++
++    /** Create (no classId) or edit (with classId) a class. */
++    const val CLASS_EDIT = "schedule/edit?${Args.CLASS_ID}={${Args.CLASS_ID}}"
++    fun classEdit(classId: String? = null) =
++        if (classId == null) "schedule/edit" else "schedule/edit?${Args.CLASS_ID}=$classId"
++
++    // ---------- Profile and extras (phase E) ----------
++    const val CHANGE_PASSWORD = "change_password"
++    const val SETTINGS = "settings"
++    const val CONTACT = "contact"
++    const val HELP = "help"
++
++    /** Terms, privacy or license. Required argument: one of [LegalType]. */
++    const val LEGAL = "legal/{${Args.LEGAL_TYPE}}"
++    fun legal(type: String) = "legal/$type"
++
++    object LegalType {
++        const val TERMS = "terms"
++        const val PRIVACY = "privacy"
++        const val LICENSE = "license"
++    }
+ }

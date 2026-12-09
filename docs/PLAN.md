@@ -15,18 +15,41 @@
 
 ## Convenciones de nombres
 - Paquetes de pantalla: `ui/splash`, `ui/onboarding`, `ui/login`, `ui/register`, `ui/verifyemail`, `ui/resetpassword`, `ui/map`, `ui/area`, `ui/route`, `ui/schedule`, `ui/profile`, `ui/settings`, `ui/contact`, `ui/help`, `ui/legal`.
+- Pantallas adicionales: `schedule/ClassDetailScreen` y `schedule/ClassEditScreen` (fase D), `profile/ChangePasswordScreen` (fase E).
 - Componentes en `ui/components/`; tema en `ui/theme/`; rutas y constantes en `util/`.
 - Firestore:
     - `users/{uid}`: name, email (se crea en el primer inicio de sesión con el correo ya verificado)
     - `qrPasses/{passId}`: name, expiresAt, active (se crea en la consola)
     - `visitors/{uid}`: passId, joinedAt
     - `areas/{areaId}`: name, description, building, x, y, ... (se crea en la consola) y la subcolección `reviews/{reviewId}` (authorUid, rating, text, createdAt)
-    - `schedules/{uid}`: la subcolección `classes/{classId}` (subject, day, start, end, room, areaId)
+    - `schedules/{uid}`: las subcolecciones `subjects/{subjectId}` (name, teacher, colorIndex) y `classes/{classId}` (subjectId, days, start, end, room, areaId). `days` es una lista ISO (1 = lunes ... 7 = domingo); `start` y `end` son minutos desde la medianoche.
+
+## Navegación (definida en `main` antes de separar las ramas)
+Todas las rutas están en `util/Routes.kt` y todas las pantallas ya están registradas en `ui/MapItaApp.kt` con una pantalla temporal. Cada integrante solo reemplaza el contenido de sus pantallas; no hace falta tocar `MapItaApp.kt` ni `Routes.kt`.
+
+| Fase | Ruta | Argumento |
+|---|---|---|
+| B | `splash`, `onboarding`, `login`, `register`, `verify_email`, `reset_password` | — |
+| Barra inferior | `map`, `schedule`, `profile` | — |
+| C | `area/{areaId}` | obligatorio |
+| C | `route?areaId={areaId}` | opcional: destino. El punto de partida se elige en la pantalla |
+| D | `schedule/class/{classId}` | obligatorio (detalle de clase) |
+| D | `schedule/edit?classId={classId}` | opcional: sin él se crea una clase, con él se edita |
+| E | `change_password`, `settings`, `contact`, `help` | — |
+| E | `legal/{type}` | `terms`, `privacy` o `license` |
+
+- Para navegar se usan las funciones de `Routes` (`Routes.area(id)`, `Routes.route(areaId)`, `Routes.classEdit()`...), nunca cadenas escritas a mano.
+- "Cómo llegar" (Área) e "Ir al salón" (Horario) abren la misma ruta: `Routes.route(areaId)`.
+- La firma de cada pantalla (argumentos + callbacks de navegación) es el acuerdo entre fases. Si alguien necesita un callback nuevo, tiene que editar `MapItaApp.kt`, así que debe avisar al equipo.
+- La app arranca en Splash. Mientras no exista la fase B, el Splash temporal salta directo al Mapa.
+- Splash, Login, Verificar correo y Cerrar sesión limpian el historial al navegar (`clearAndNavigate`). La barra inferior regresa a `map` como raíz.
+- El escáner QR no tiene ruta: el escáner de Google abre su propia interfaz. El enlace `mapita://pass/{passId}` lo procesa Login.
+- Pendiente para la fase B (marcado con `TODO` en `MapItaApp.kt`): ocultar Horario a los visitantes y mandar al Login cuando el pase vence o se cierra sesión.
 
 ## Fases
 | Fase | Contenido | Rama |
 |---|---|---|
-| A. Base | Dependencias de Gradle, plugin de google-services, NavHost, BottomNavBar, pantallas temporales, strings en es/en/pt | `main` (antes de crear ramas) |
+| A. Base | Dependencias de Gradle, plugin de google-services, NavHost con todas las rutas, BottomNavBar, pantallas temporales de todas las fases, strings en es/en/pt | `main` (antes de crear ramas) |
 | B. Auth y sesión | AuthRepository, PassRepository, ViewModel de sesión, Splash, Login (correo institucional + QR), Registro, Verificar correo, Restablecer contraseña, reglas de Firestore | integrante 1 |
 | C. Mapa | Imagen del campus, marcadores, búsqueda y filtros, detalle de Área con CRUD de reseñas, Ruta (grafo + Dijkstra + Canvas) | integrante 2 |
 | D. Horario | CRUD de clases, detalle de clase, botón "ir al salón" que abre la Ruta | integrante 3 |
@@ -47,3 +70,6 @@ Orden sugerido: A el primer día, temprano. B a E en paralelo durante la noche 1
 ## Pendiente de definir
 - Número de integrantes y asignación de fases.
 - Origen de la imagen del campus.
+- Acciones de la barra superior: desde qué pantallas (además de Perfil) se abren Configuración, Contacto y Ayuda. Si se abren desde el Mapa, hay que agregar esos callbacks a `MapScreen` antes de separar las ramas.
+- Convención de strings: crearlos desde el inicio en un archivo por fase (`strings_<fase>.xml` en `values/`, `values-en/` y `values-pt/`) o usar el prefijo temporal `TR_` en el código y pasarlos a `strings.xml` antes de la fase F. Con `TR_`, el selector de idioma no cambia esos textos hasta que se pasen.
+- Si el selector de idioma usa AppCompat (necesario en API 29–32): agregar la dependencia, cambiar `MainActivity` a `AppCompatActivity`, cambiar el padre de `Theme.MapITA` a uno de AppCompat y agregar `autoStoreLocales` y `locale_config.xml` en el Manifest. Conviene hacerlo en `main` antes de separar las ramas.
