@@ -12,13 +12,16 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
@@ -27,8 +30,11 @@ import androidx.compose.ui.unit.dp
 import com.roblex.mapita.R
 import com.roblex.mapita.data.model.Area
 
+private val SearchBarShape = RoundedCornerShape(28.dp)
+private val ResultsShape = RoundedCornerShape(20.dp)
+
 /**
- * Top bar of the map with the search field (classrooms, labs, accesses and parking lots).
+ * Floating search field over the map (classrooms, labs, accesses and parking lots).
  * [onFocused] is called when the field gets focus (the map closes the area panel).
  */
 @Composable
@@ -55,15 +61,17 @@ fun AreaSearchBar(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
+        shape = SearchBarShape,
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 3.dp,
+        tonalElevation = 3.dp,
+        shadowElevation = 6.dp,
     ) {
-        OutlinedTextField(
+        // The Surface draws the pill; the field itself is transparent and has no underline.
+        TextField(
             value = query,
             onValueChange = onQueryChange,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp)
                 .onFocusChanged { state -> if (state.isFocused) onFocused() },
             placeholder = {
                 Text(
@@ -77,14 +85,22 @@ fun AreaSearchBar(
             },
             trailingIcon = clearButton,
             singleLine = true,
-            shape = RoundedCornerShape(28.dp),
+            shape = SearchBarShape,
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                disabledContainerColor = Color.Transparent,
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+                disabledIndicatorColor = Color.Transparent,
+            ),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
         )
     }
 }
 
-/** Results shown below the search bar, over the map. */
+/** Results card shown below the floating search bar, over the map. */
 @Composable
 fun AreaSearchResults(
     results: List<Area>,
@@ -93,8 +109,9 @@ fun AreaSearchResults(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
-        tonalElevation = 2.dp,
+        shape = ResultsShape,
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = 3.dp,
         shadowElevation = 6.dp,
     ) {
         if (results.isEmpty()) {
@@ -121,6 +138,7 @@ fun AreaSearchResults(
                             )
                         },
                         leadingContent = { AreaMarkerDot(type = area.type) },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clickable { onResultClick(area) },
                     )
                 }
