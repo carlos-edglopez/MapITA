@@ -2,9 +2,15 @@ package com.roblex.mapita.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -12,6 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.roblex.mapita.data.model.UserRole
 import com.roblex.mapita.ui.area.AreaScreen
 import com.roblex.mapita.ui.components.BottomNavBar
 import com.roblex.mapita.ui.components.bottomNavItems
@@ -33,20 +40,60 @@ import com.roblex.mapita.ui.settings.SettingsScreen
 import com.roblex.mapita.ui.splash.SplashScreen
 import com.roblex.mapita.ui.verifyemail.VerifyEmailScreen
 import com.roblex.mapita.util.Routes
+import kotlinx.coroutines.launch
+
+/** Routes where the session is not active yet, so a session event must not navigate away from them. */
+private val authRoutes = setOf(
+    Routes.SPLASH,
+    Routes.ONBOARDING,
+    Routes.LOGIN,
+    Routes.REGISTER,
+    Routes.VERIFY_EMAIL,
+    Routes.RESET_PASSWORD,
+)
 
 @Composable
-fun MapItaApp() {
+fun MapItaApp(
+    // Activity-scoped: the same instance lives for the whole app.
+    sessionViewModel: MapItaViewModel = viewModel(),
+) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+    val session by sessionViewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // Visitors (and anyone without a member session) do not see Schedule.
+    val navItems = if (session.role == UserRole.MEMBER) {
+        bottomNavItems
+    } else {
+        bottomNavItems.filter { it.route != Routes.SCHEDULE }
+    }
+
+    // Send the user back to Login when the session ends (sign-out or expired visitor pass).
+    LaunchedEffect(sessionViewModel, navController) {
+        sessionViewModel.events.collect { event ->
+            if (navController.currentDestination?.route !in authRoutes) {
+                navController.clearAndNavigate(Routes.LOGIN)
+            }
+            if (event == SessionEvent.PASS_EXPIRED) {
+                launch {
+                    snackbarHostState.showSnackbar(
+                        "TR_Tu pase de visitante venció. Escanea un nuevo código QR para volver a entrar.",
+                    )
+                }
+            }
+        }
+    }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             // Only show the bottom bar on top-level screens (not on Login, Splash, etc.)
-            // TODO(phase B): hide the Schedule item for visitors.
-            if (bottomNavItems.any { it.route == currentRoute }) {
+            if (navItems.any { it.route == currentRoute }) {
                 BottomNavBar(
                     currentRoute = currentRoute,
+                    items = navItems,
                     onItemClick = { route ->
                         navController.navigate(route) {
                             // Map is the root of the main section (Splash/Login are removed from the stack)
@@ -59,8 +106,6 @@ fun MapItaApp() {
             }
         },
     ) { innerPadding ->
-        // TODO(phase B): observe the session here and call navController.clearAndNavigate(Routes.LOGIN)
-        //  when a visitor pass expires or the user signs out.
         NavHost(
             navController = navController,
             startDestination = Routes.SPLASH,
